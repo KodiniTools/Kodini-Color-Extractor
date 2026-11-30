@@ -1,7 +1,8 @@
 import { ref } from 'vue'
-import type { PaletteStore } from '../stores/palette'
+import { useImageLoader } from './useImageLoader'
 
-export function useFileDrop(store: Pick<PaletteStore, 'setImage' | 'extractColors'>) {
+export function useFileDrop() {
+  const { openFile } = useImageLoader()
   const isFileDragging = ref(false)
 
   function handleFileDragOver(e: DragEvent) {
@@ -19,16 +20,7 @@ export function useFileDrop(store: Pick<PaletteStore, 'setImage' | 'extractColor
     isFileDragging.value = false
 
     const file = e.dataTransfer?.files?.[0]
-    if (file && file.type.startsWith('image/')) {
-      const reader = new FileReader()
-      reader.onload = async () => {
-        // readAsDataURL always yields a string.
-        const imgSrc = reader.result as string
-        store.setImage(imgSrc)
-        await store.extractColors(imgSrc)
-      }
-      reader.readAsDataURL(file)
-    }
+    if (file) await openFile(file)
   }
 
   return { isFileDragging, handleFileDragOver, handleFileDragLeave, handleFileDrop }

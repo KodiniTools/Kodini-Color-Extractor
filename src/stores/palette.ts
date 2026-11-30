@@ -67,6 +67,17 @@ const READ_OPTIONS: CanvasRenderingContext2DSettings = { willReadFrequently: tru
 let extractionId = 0
 
 const MAX_HISTORY = 60
+
+/** Slider values that leave the image unchanged. */
+const NEUTRAL_ADJUSTMENTS: ImageAdjustments = {
+  zoom: 100,
+  brightness: 100,
+  contrast: 100,
+  saturation: 100,
+  hue: 0,
+  blur: 0,
+  grayscale: 0,
+}
 // Steps of the same kind closer together than this merge into one undo step,
 // so dragging a slider is undone as a whole and not tick by tick.
 const COALESCE_MS = 700
@@ -86,15 +97,7 @@ export const usePaletteStore = defineStore('palette', () => {
   const imageExportSize = ref<ImageExportSize>('medium')
 
   // Image adjustment settings
-  const imageAdjustments = ref<ImageAdjustments>({
-    zoom: 100,
-    brightness: 100,
-    contrast: 100,
-    saturation: 100,
-    hue: 0,
-    blur: 0,
-    grayscale: 0,
-  })
+  const imageAdjustments = ref<ImageAdjustments>({ ...NEUTRAL_ADJUSTMENTS })
 
   // Pan position for zoomed image
   const panPosition = ref<Point>({ x: 0, y: 0 })
@@ -251,15 +254,7 @@ export const usePaletteStore = defineStore('palette', () => {
   }
 
   function resetImageAdjustments() {
-    imageAdjustments.value = {
-      zoom: 100,
-      brightness: 100,
-      contrast: 100,
-      saturation: 100,
-      hue: 0,
-      blur: 0,
-      grayscale: 0,
-    }
+    imageAdjustments.value = { ...NEUTRAL_ADJUSTMENTS }
     panPosition.value = { x: 0, y: 0 }
     applyFiltersToCanvas()
     commitHistory()
@@ -322,13 +317,39 @@ export const usePaletteStore = defineStore('palette', () => {
     })
   }
 
+  /**
+   * Opens a new image: neutral adjustments, then extraction. Resolves false
+   * when the browser cannot decode the image; the image is then removed, so
+   * no broken preview and no colors of the previous image stay on screen.
+   */
+  async function openImage(imgSrc: string): Promise<boolean> {
+    imageAdjustments.value = { ...NEUTRAL_ADJUSTMENTS }
+    panPosition.value = { x: 0, y: 0 }
+    setImage(imgSrc)
+    const { ok } = await runExtraction(imgSrc)
+    return ok
+  }
+
   function extractColors(imgSrc: string): Promise<ExtractedColor[]> {
+    return runExtraction(imgSrc).then((r) => r.colors)
+  }
+
+  // ok is false only when the image could not be decoded or analysed.
+  function runExtraction(imgSrc: string): Promise<{ colors: ExtractedColor[]; ok: boolean }> {
     const requestId = ++extractionId
+    // A failure of the latest request removes the image it was meant for.
+    const fail = (resolve: (r: { colors: ExtractedColor[]; ok: boolean }) => void) => {
+      if (requestId === extractionId) clearImage()
+      resolve({ colors: [], ok: false })
+    }
     return new Promise((resolve) => {
       const img = new Image()
       img.crossOrigin = 'anonymous'
       img.onload = () => {
-        if (requestId !== extractionId) return resolve(colors.value)
+        if (requestId !== extractionId) return resolve({ colors: colors.value, ok: true })
+        // An image without pixel size (e.g. an SVG without width/height in
+        // some browsers) cannot be analysed.
+        if (!img.width || !img.height) return fail(resolve)
         const canvas = document.createElement('canvas')
         const ctx = canvas.getContext('2d', READ_OPTIONS)!
 
@@ -363,7 +384,7 @@ export const usePaletteStore = defineStore('palette', () => {
         worker.onmessage = ({ data: { sorted } }: MessageEvent<ExtractResponse>) => {
           worker.terminate()
           // A newer extraction started meanwhile: its result wins.
-          if (requestId !== extractionId) return resolve(colors.value)
+          if (requestId !== extractionId) return resolve({ colors: colors.value, ok: true })
           // Each dominant color sits on a real pixel of that color; re-sample
           // there so active image adjustments apply right away.
           colors.value = sorted.map(({ r, g, b, hex, hsl, position }) => ({
@@ -377,14 +398,14 @@ export const usePaletteStore = defineStore('palette', () => {
           updateAllColorsFromFilteredCanvas()
           // New image or color count: a new starting point for undo.
           resetHistory()
-          resolve(colors.value)
+          resolve({ colors: colors.value, ok: true })
         }
         worker.onerror = () => {
           worker.terminate()
-          resolve([])
+          fail(resolve)
         }
       }
-      img.onerror = () => resolve([])
+      img.onerror = () => fail(resolve)
       img.src = imgSrc
     })
   }
@@ -645,6 +666,7 @@ export const usePaletteStore = defineStore('palette', () => {
     resetPanPosition,
     resetImageAdjustments,
     extractColors,
+    openImage,
     updateColorFromPosition,
     getPixelZoomData,
     getFormatted,
