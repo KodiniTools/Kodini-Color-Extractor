@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { usePaletteStore } from '../stores/palette'
+import { useImageLoader } from '../composables/useImageLoader'
 
-const store = usePaletteStore()
+const { openFile } = useImageLoader()
 const fileInput = ref<HTMLInputElement | null>(null)
 const isDragging = ref(false)
 const isProcessing = ref(false)
@@ -12,34 +12,27 @@ function triggerUpload() {
 }
 
 async function handleFile(e: Event) {
-  const file = (e.target as HTMLInputElement).files?.[0]
+  const input = e.target as HTMLInputElement
+  const file = input.files?.[0]
+  // Reset first, so choosing the same file again (e.g. after "Delete image")
+  // fires change once more.
+  input.value = ''
   if (file) await processFile(file)
 }
 
 async function handleDrop(e: DragEvent) {
   isDragging.value = false
   const file = e.dataTransfer?.files?.[0]
-  if (file && file.type.startsWith('image/')) {
-    await processFile(file)
-  }
+  if (file) await processFile(file)
 }
 
 async function processFile(file: File) {
-  if (!file.type.startsWith('image/')) return
-
   isProcessing.value = true
-
-  const reader = new FileReader()
-  reader.onload = async () => {
-    const imgSrc = reader.result as string
-    store.setImage(imgSrc)
-    await store.extractColors(imgSrc)
+  try {
+    await openFile(file)
+  } finally {
     isProcessing.value = false
   }
-  reader.onerror = () => {
-    isProcessing.value = false
-  }
-  reader.readAsDataURL(file)
 }
 </script>
 

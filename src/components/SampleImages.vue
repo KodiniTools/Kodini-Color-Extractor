@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, reactive } from 'vue'
-import { usePaletteStore } from '../stores/palette'
 import { useI18n } from '../composables/useI18n'
+import { useImageLoader } from '../composables/useImageLoader'
 
 interface SampleImage {
   id: number
@@ -9,8 +9,8 @@ interface SampleImage {
   alt: string
 }
 
-const store = usePaletteStore()
 const { t } = useI18n()
+const { openSrc } = useImageLoader()
 
 // Sample images configuration - using relative paths for subdirectory deployment
 const sampleImages = ref<SampleImage[]>([
@@ -40,13 +40,7 @@ async function loadSampleImage(sample: SampleImage) {
   if (loadedImages[sample.id] !== true) return
 
   selectedSampleId.value = sample.id
-
-  // Reset image adjustments when loading a new sample
-  store.resetImageAdjustments()
-
-  // Set the image and extract colors
-  store.setImage(sample.src)
-  await store.extractColors(sample.src)
+  await openSrc(sample.src)
 }
 </script>
 

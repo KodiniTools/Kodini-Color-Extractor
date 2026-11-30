@@ -2,25 +2,29 @@ import { onMounted, onUnmounted } from 'vue'
 import { usePaletteStore } from '../stores/palette'
 import { useToast } from './useToast'
 import { useI18n } from './useI18n'
+import { useImageLoader } from './useImageLoader'
+import { skipShortcut } from './keyboardGuard'
 
 export function useKeyboard() {
   const store = usePaletteStore()
   const toast = useToast()
   const { t } = useI18n()
+  const { openFile } = useImageLoader()
 
   async function handleKeydown(e: KeyboardEvent) {
     const isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0
     const modKey = isMac ? e.metaKey : e.ctrlKey
 
-    // Ignore if typing in an input
-    const target = e.target as HTMLElement | null
-    if (target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA') {
-      return
-    }
+    // Form fields, buttons/links (for plain keys) and open dialogs keep
+    // their own keyboard behaviour.
+    const plainKey = !modKey
+    if (skipShortcut(e, plainKey)) return
 
     // Ctrl/Cmd + C - Copy selected color
     if (modKey && e.key === 'c' && !e.shiftKey) {
-      if (store.hasColors && store.selectedColorIndex >= 0) {
+      // Selected page text is copied as usual.
+      const textSelected = !!window.getSelection?.()?.toString()
+      if (!textSelected && store.hasColors && store.selectedColorIndex >= 0) {
         e.preventDefault()
         const color = store.colors[store.selectedColorIndex]
         const text = store.getFormatted(color, store.selectedColorIndex)
@@ -95,15 +99,7 @@ export function useKeyboard() {
         for (const type of item.types) {
           if (type.startsWith('image/')) {
             const blob = await item.getType(type)
-            const reader = new FileReader()
-            reader.onload = async () => {
-              // readAsDataURL always yields a string.
-              const imgSrc = reader.result as string
-              store.setImage(imgSrc)
-              await store.extractColors(imgSrc)
-              toast.success(t('imagePasted'))
-            }
-            reader.readAsDataURL(blob)
+            if (await openFile(blob)) toast.success(t('imagePasted'))
             return
           }
         }

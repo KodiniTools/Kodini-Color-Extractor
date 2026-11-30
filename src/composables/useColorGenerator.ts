@@ -27,6 +27,7 @@ import {
   paletteEntry,
 } from '../lib/core/paletteExport'
 import { decodePaletteHash, encodePaletteHash } from '../lib/core/paletteLink'
+import { skipShortcut } from './keyboardGuard'
 
 // Palette sizes the generator offers (the count select renders these).
 const COUNT_OPTIONS = [3, 4, 5, 6, 7, 8]
@@ -256,8 +257,14 @@ export function useColorGenerator() {
     if (!rgb) return
     c.base = rgb
     Object.assign(c.adj, neutralAdjust())
-    endCoalesce()
-    commit()
+    // The color input fires on every move inside the picker: one pick of
+    // the same color is one undo step, like a slider drag.
+    const sig = `pick:${palette.value.indexOf(c)}`
+    const now = Date.now()
+    const continuation = sig === coalesceKey && now - coalesceTime < 700
+    coalesceKey = sig
+    coalesceTime = now
+    commit(continuation)
   }
 
   // The color indices the sliders currently target: every color in "all" mode,
@@ -430,9 +437,10 @@ export function useColorGenerator() {
   // and Ctrl/Cmd+Shift+Z (or Ctrl/Cmd+Y) redoes — all ignored while typing in
   // a form control.
   function onKeydown(e: KeyboardEvent) {
-    const tag = (e.target as HTMLElement | null)?.tagName || ''
-    const typing = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA'
-    if (typing) return
+    // Form fields, buttons/links (for the spacebar) and open dialogs keep
+    // their own keyboard behaviour.
+    const plainKey = !(e.ctrlKey || e.metaKey)
+    if (skipShortcut(e, plainKey)) return
 
     const key = e.key.toLowerCase()
     if ((e.ctrlKey || e.metaKey) && key === 'z') {

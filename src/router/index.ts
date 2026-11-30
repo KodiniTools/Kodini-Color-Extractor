@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
+import { createRouter, createWebHistory, START_LOCATION, type RouteRecordRaw } from 'vue-router'
 import { checkIncomingHandoff } from '../lib/core/collageHandoff'
 
 declare module 'vue-router' {
@@ -61,8 +61,10 @@ const router = createRouter({
 })
 
 router.beforeEach((to, from, next) => {
-  // Handoff: redirect to gallery if handoff data is present
-  if (to.name !== 'gallery') {
+  // Handoff: images sent from another Kodini tool open in the gallery. Only
+  // the page load decides (from === START_LOCATION); later navigation inside
+  // the app is never bent back to the gallery while the offer is pending.
+  if (to.name !== 'gallery' && from === START_LOCATION) {
     const hasHandoffParam = to.query.handoff === 'kodinitools'
     const hasHandoffData = !!checkIncomingHandoff()
     if (hasHandoffParam || hasHandoffData) {

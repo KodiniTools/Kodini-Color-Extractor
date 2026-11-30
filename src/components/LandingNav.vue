@@ -3,7 +3,13 @@ import { computed } from 'vue'
 import { useI18n } from '../composables/useI18n'
 import { useHandoffStore } from '../stores/handoff'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+// The guide article exists in both languages.
+const blogUrl = computed(() =>
+  locale.value === 'en'
+    ? 'https://kodinitools.com/en/blog/color-extractor-palette-generator/'
+    : 'https://kodinitools.com/blog/farbextraktor-farbpalette/'
+)
 const galleryCount = computed(() => useHandoffStore().images.length)
 </script>
 
@@ -21,13 +27,9 @@ const galleryCount = computed(() => useHandoffStore().images.length)
         </router-link>
         <router-link to="/generator" class="nav-link">{{ t('navGenerator') }}</router-link>
         <router-link to="/faq" class="nav-link">{{ t('navFaq') }}</router-link>
-        <a
-          href="https://kodinitools.com/blog/farbextraktor-farbpalette/"
-          class="nav-link"
-          target="_blank"
-          rel="noopener noreferrer"
-          >{{ t('navBlog') }}</a
-        >
+        <a :href="blogUrl" class="nav-link" target="_blank" rel="noopener noreferrer">{{
+          t('navBlog')
+        }}</a>
       </div>
     </div>
   </nav>

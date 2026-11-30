@@ -88,7 +88,7 @@ onUnmounted(() => {
   <Teleport to="#app-layer">
     <Transition name="modal">
       <div v-if="show" class="modal-overlay" @click.self="emit('close')">
-        <div class="modal-content">
+        <div class="modal-content" role="dialog" aria-modal="true" :aria-label="t('previewTitle')">
           <div class="modal-header">
             <h2 class="modal-title">{{ t('previewTitle') }}</h2>
             <button class="close-btn" @click="emit('close')" :title="t('closePreview')">

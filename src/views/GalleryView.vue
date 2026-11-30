@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from '../composables/useI18n'
 import { useToast } from '../composables/useToast'
-import { usePaletteStore } from '../stores/palette'
+import { useImageLoader } from '../composables/useImageLoader'
 import { useHandoffStore, type HandoffImage } from '../stores/handoff'
 import LandingNav from '../components/LandingNav.vue'
 import HandoffReceiver from '../components/features/HandoffReceiver.vue'
@@ -13,7 +13,7 @@ import ToastContainer from '../components/ToastContainer.vue'
 const router = useRouter()
 const { t } = useI18n()
 const toast = useToast()
-const paletteStore = usePaletteStore()
+const { openSrc } = useImageLoader()
 const handoffStore = useHandoffStore()
 
 const images = computed(() => handoffStore.images)
@@ -39,8 +39,7 @@ function handleUpload(uploaded: HandoffImage[], skipped: number) {
 }
 
 function selectImage(img: HandoffImage) {
-  paletteStore.setImage(img.dataUrl)
-  paletteStore.extractColors(img.dataUrl)
+  openSrc(img.dataUrl)
   router.push({ name: 'app' })
 }
 

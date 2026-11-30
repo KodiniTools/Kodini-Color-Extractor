@@ -224,3 +224,62 @@ describe('useColorGenerator - resetAdjustField', () => {
     expect(api.activeAdjust.value.brightness).toBe(140)
   })
 })
+
+describe('useColorGenerator - color picker and keyboard', () => {
+  beforeEach(() => {
+    localStorage.clear()
+    vi.resetModules()
+    document.body.innerHTML = ''
+  })
+
+  async function setup() {
+    const { useColorGenerator } = await import('../composables/useColorGenerator')
+    let api: ReturnType<typeof useColorGenerator>
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          api = useColorGenerator()
+          return () => h('div')
+        },
+      }),
+      { attachTo: document.body }
+    )
+    return { api: api!, wrapper }
+  }
+
+  it('one pick with many intermediate values is one undo step', async () => {
+    const { api } = await setup()
+    api.selectScope(0)
+    for (const hex of ['#110000', '#220000', '#330000', '#440000']) api.setColorFromHex(hex)
+    expect(api.palette.value[0].base).toEqual({ r: 0x44, g: 0, b: 0 })
+    api.undo()
+    expect(api.canUndo.value).toBe(false)
+  })
+
+  it('the spacebar on a focused button leaves the palette alone', async () => {
+    const { api, wrapper } = await setup()
+    const before = JSON.stringify(api.palette.value)
+    const button = document.createElement('button')
+    document.body.appendChild(button)
+    button.dispatchEvent(new KeyboardEvent('keydown', { code: 'Space', key: ' ', bubbles: true }))
+    expect(JSON.stringify(api.palette.value)).toBe(before)
+    document.body.dispatchEvent(
+      new KeyboardEvent('keydown', { code: 'Space', key: ' ', bubbles: true })
+    )
+    expect(JSON.stringify(api.palette.value)).not.toBe(before)
+    wrapper.unmount()
+  })
+
+  it('the spacebar does nothing while a dialog is open', async () => {
+    const { api, wrapper } = await setup()
+    const dialog = document.createElement('div')
+    dialog.setAttribute('aria-modal', 'true')
+    document.body.appendChild(dialog)
+    const before = JSON.stringify(api.palette.value)
+    document.body.dispatchEvent(
+      new KeyboardEvent('keydown', { code: 'Space', key: ' ', bubbles: true })
+    )
+    expect(JSON.stringify(api.palette.value)).toBe(before)
+    wrapper.unmount()
+  })
+})

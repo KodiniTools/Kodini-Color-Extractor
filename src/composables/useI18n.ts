@@ -37,9 +37,18 @@ export function getInitialLocale(search = globalThis.location?.search ?? ''): Lo
     }
     return fromUrl
   }
-  const stored = localStorage.getItem('locale')
+  const stored = readStoredLocale()
   if (isLocale(stored)) return stored
   return 'de'
+}
+
+// A browser that blocks site storage throws on access; the page must still start.
+function readStoredLocale(): string | null {
+  try {
+    return localStorage.getItem('locale')
+  } catch {
+    return null
+  }
 }
 
 const currentLocale = ref<Locale>(getInitialLocale())
@@ -97,7 +106,7 @@ window.addEventListener('storage', (e) => {
 
 // Initiale Synchronisation mit SSI-Nav (falls locale vor Vue-Mount gesetzt wurde)
 function syncInitialLocale() {
-  const stored = localStorage.getItem('locale')
+  const stored = readStoredLocale()
   if (isLocale(stored) && currentLocale.value !== stored) {
     currentLocale.value = stored
   }
@@ -146,7 +155,11 @@ export function useI18n() {
     set: (val: string) => {
       if (isLocale(val)) {
         currentLocale.value = val
-        localStorage.setItem('locale', val)
+        try {
+          localStorage.setItem('locale', val)
+        } catch {
+          // Storage blocked: the language applies to this visit only.
+        }
         document.documentElement.setAttribute('lang', val)
         window.dispatchEvent(new CustomEvent('language-changed', { detail: { lang: val } }))
       }

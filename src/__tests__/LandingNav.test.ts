@@ -48,6 +48,13 @@ describe('LandingNav', () => {
     expect(blog.text()).toBe('Blog')
   })
 
+  it('links the English guide article when the page is in English', async () => {
+    localStorage.setItem('locale', 'en')
+    const wrapper = await mountNav()
+    const hrefs = wrapper.findAll('a.nav-link').map((a) => a.attributes('href'))
+    expect(hrefs.at(-1)).toBe('https://kodinitools.com/en/blog/color-extractor-palette-generator/')
+  })
+
   it('keeps internal links as router links (no target attribute)', async () => {
     const wrapper = await mountNav()
     const internal = wrapper.findAll('a.nav-link').filter((a) => a.attributes('href') !== BLOG_URL)

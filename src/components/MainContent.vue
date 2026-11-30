@@ -34,10 +34,24 @@ const imageFilterStyle = computed(() => {
 // Check if zoomed in (pan should only work when zoomed)
 const isZoomed = computed(() => store.imageAdjustments.zoom > 100)
 
+/**
+ * Measures the image's layout box, without the zoom and pan transform.
+ * getBoundingClientRect() on the image would already include the CSS zoom,
+ * and the drag and marker maths apply the zoom themselves, so a measurement
+ * taken while zoomed made every marker jump.
+ */
 function updateRects() {
-  if (displayImage.value && imageContainer.value) {
-    imageRect.value = displayImage.value.getBoundingClientRect()
-    containerRect.value = imageContainer.value.getBoundingClientRect()
+  const img = displayImage.value
+  const container = imageContainer.value
+  if (img && container) {
+    const box = container.getBoundingClientRect()
+    containerRect.value = box
+    imageRect.value = new DOMRect(
+      box.left + container.clientLeft + img.offsetLeft,
+      box.top + container.clientTop + img.offsetTop,
+      img.offsetWidth,
+      img.offsetHeight
+    )
   }
 }
 
@@ -56,8 +70,7 @@ const containerAspectStyle = computed(() => {
   return { aspectRatio: '4/3' }
 })
 
-const { isFileDragging, handleFileDragOver, handleFileDragLeave, handleFileDrop } =
-  useFileDrop(store)
+const { isFileDragging, handleFileDragOver, handleFileDragLeave, handleFileDrop } = useFileDrop()
 
 const {
   isDragging,
