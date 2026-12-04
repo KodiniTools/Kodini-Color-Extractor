@@ -64,7 +64,7 @@ describe('SSI-Partials übernehmen die Tokens', () => {
 describe('Teleportierte Oberflächen liegen in #app-layer', () => {
   it('stellt #app-layer direkt nach #app bereit', () => {
     expect(indexHtml).toMatch(
-      /<div id="app"><\/div>\s*(?:<!--[\s\S]*?-->\s*)?<div id="app-layer"><\/div>/
+      /<div id="app">(?:<h1>[^<]*<\/h1>)?<\/div>\s*(?:<!--[\s\S]*?-->\s*)?<div id="app-layer"><\/div>/
     )
   })
 

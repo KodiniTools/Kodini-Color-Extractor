@@ -5,7 +5,14 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { translations } from '../i18n/translations'
 import { SITE_URL } from '../lib/core/seo'
-import { STATIC_ROUTES, escapeHtml, localizeHead, staticHtmlFile } from '../lib/core/staticHead'
+import {
+  STATIC_ROUTES,
+  escapeHtml,
+  localizeHead,
+  routeH1,
+  setAppH1,
+  staticHtmlFile,
+} from '../lib/core/staticHead'
 import router from '../router'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
@@ -108,7 +115,11 @@ describe('localizeHead', () => {
 
   it('leaves the body (SSI includes, app mount) untouched', () => {
     const out = localizeHead(indexHtml, { routeName: 'app', path: '/app', lang: 'en', t })
-    const body = (html: string) => html.slice(html.indexOf('<body>'))
+    // The static H1 inside the (otherwise empty) app container is the only body change.
+    const body = (html: string) =>
+      html
+        .slice(html.indexOf('<body>'))
+        .replace(/<div id="app"><h1>[^<]*<\/h1><\/div>/, '<div id="app"></div>')
     expect(body(out)).toBe(body(indexHtml))
     expect(out).toContain('<!--#include virtual="/partials/nav.html" -->')
   })
@@ -130,5 +141,57 @@ describe('localizeHead', () => {
     expect(() => localizeHead(broken, { routeName: 'faq', path: '/faq', lang: 'en', t })).toThrow(
       /robots/
     )
+  })
+})
+
+describe('static H1 (raw HTML without JavaScript)', () => {
+  const de: Record<string, string> = translations.de
+  const tDe = (key: string) => de[key] ?? key
+  const h1s = (html: string) => [...html.matchAll(/<h1>([^<]*)<\/h1>/g)].map((m) => m[1])
+
+  it('index.html carries the German landing H1', () => {
+    expect(h1s(indexHtml)).toEqual([routeH1('landing', tDe)])
+    expect(indexHtml).toContain('<div id="app"><h1>')
+  })
+
+  it('every static route and language has exactly one matching H1', () => {
+    for (const route of STATIC_ROUTES) {
+      for (const [lang, tr] of [
+        ['en', t],
+        ['de', tDe],
+      ] as const) {
+        const html = localizeHead(indexHtml, {
+          routeName: route.name,
+          path: route.path,
+          lang,
+          t: tr,
+        })
+        expect(h1s(html), `${route.name}/${lang}`).toEqual([escapeHtml(routeH1(route.name, tr))])
+      }
+    }
+  })
+
+  it('H1 text matches the heading keys the Vue views render', () => {
+    const view = (file: string) => readFileSync(join(ROOT, 'src/views', file), 'utf8')
+    expect(view('AppPage.vue')).toContain("t('extractorPanelTitle')")
+    expect(view('GeneratorPage.vue')).toContain("t('genTitle')")
+    expect(view('GalleryView.vue')).toContain("t('galleryTitle')")
+    expect(view('FaqPage.vue')).toContain("t('faqTitle')")
+    expect(view('LandingPage.vue')).toContain("t('heroTitleLead')")
+  })
+
+  it('all titles stay within 65 characters (escaped)', () => {
+    for (const dict of [translations.en, translations.de] as Record<string, string>[]) {
+      for (const [key, value] of Object.entries(dict)) {
+        if (key.startsWith('metaTitle'))
+          expect(escapeHtml(value).length, key).toBeLessThanOrEqual(65)
+      }
+    }
+  })
+
+  it('refuses a container with foreign content', () => {
+    expect(() =>
+      setAppH1(indexHtml.replace('<div id="app">', '<div id="app"><p>x</p>'), 'H')
+    ).toThrow(/container/)
   })
 })
