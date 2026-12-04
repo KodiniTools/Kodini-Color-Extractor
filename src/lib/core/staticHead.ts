@@ -24,6 +24,38 @@ export const STATIC_ROUTES: readonly { name: string; path: string }[] = [
 ]
 
 /**
+ * Visible H1 per route as the Vue page renders it (same i18n keys as the views).
+ * Written into the empty app container so crawlers without JavaScript see it;
+ * mounting the app replaces the container content, so exactly one H1 remains.
+ */
+export function routeH1(routeName: string, t: Translate): string {
+  switch (routeName) {
+    case 'app':
+      return t('extractorPanelTitle')
+    case 'generator':
+      return t('genTitle')
+    case 'gallery':
+      return t('galleryTitle')
+    case 'faq':
+      return t('faqTitle')
+    default:
+      return `${t('heroTitleLead')} ${t('heroTitleRest')}`
+  }
+}
+
+const APP_CONTAINER = /<div id="app">(?:<h1>[^<]*<\/h1>)?<\/div>/
+
+/** Put `h1` into the empty app container (fails if the container has other content). */
+export function setAppH1(html: string, h1: string): string {
+  return replaceOnce(
+    html,
+    APP_CONTAINER,
+    `<div id="app"><h1>${escapeHtml(h1)}</h1></div>`,
+    '<div id="app"> container'
+  )
+}
+
+/**
  * File (relative to the build output) that holds the head for `path` in `lang`.
  * '/' -> 'index.en.html', '/faq' -> 'faq.en.html', '/app/gallery' -> 'app/gallery.en.html'.
  * The names match the nginx rule `try_files ${uri}index$lang.html $uri$lang.html`.
@@ -113,5 +145,6 @@ export function localizeHead(
   if (/<link\s+rel="canonical"/.test(out)) {
     throw new Error('staticHead: index.html already has a canonical link')
   }
-  return replaceOnce(out, /<\/head>/, `  ${links.join('\n    ')}\n  </head>`, '</head>')
+  out = replaceOnce(out, /<\/head>/, `  ${links.join('\n    ')}\n  </head>`, '</head>')
+  return setAppH1(out, routeH1(routeName, t))
 }
