@@ -1,0 +1,448 @@
+/* Etappe 5 · Konsolen-Look aus dem Bildkonverter
+   Vorbild: KodiniTools/Bildkonverter, src/styles/kodini-console-stage5.css
+   (Editor), -pages-stage6.css (Galerie) und -subpages-stage7.css (FAQ).
+
+   Zuordnung:
+     Arbeitsbereich von App und Generator, Galerie, FAQ  = Konsole
+     Seitenleisten (.sidebar, .edit-panel, .gen-adjust)  = Bildschirm-Module
+     Panel-Köpfe, Galerie-Kopf, FAQ-Kopf                 = Navy-Titelschild, weisse Schrift
+     Abschnitte, Arbeitsfläche, Galerie-Raster, Fragen   = Display-Flächen
+     Hauptaktionen (auch Landingpage)                    = heller Goldknopf
+     Nebenaktionen                                       = Konsolen-Buttons
+
+   Farben nur aus den --app-console-* Tokens in main.css (hell und dunkel).
+   Barrierefreiheit: Text >= 4,5:1, Bedienelemente und Fokus >= 3:1
+   (geprüft in src/__tests__/designStage5.test.ts). */
+
+/* Komponenten-Tokens innerhalb der Konsole auf die Konsolenfarben legen. */
+#app :is(.app-page .app-container, .gallery-page .gallery-content, .faq-page .faq-console) {
+  --ds-surface-1: var(--app-console-lcd);
+  --ds-surface-2: var(--app-console-btn-bottom);
+  --ds-surface-3: var(--app-console-btn-hover-bottom);
+  --ds-border: var(--app-console-lcd-border);
+  --ds-border-strong: var(--app-console-btn-border);
+  --ds-text: var(--app-console-text);
+  --ds-text-2: var(--app-console-muted);
+  --ds-text-3: var(--app-console-muted);
+  --kce-console-plate:
+    repeating-linear-gradient(90deg, var(--app-console-plate-line) 0 1px, transparent 1px 3px),
+    linear-gradient(
+      90deg,
+      var(--app-console-plate-a) 0%,
+      var(--app-console-plate-b) 30%,
+      var(--app-console-plate-a) 62%,
+      var(--app-console-plate-b) 100%
+    );
+  --kce-console-grid:
+    repeating-linear-gradient(90deg, var(--app-console-grid) 0 1px, transparent 1px 11.11%),
+    repeating-linear-gradient(0deg, var(--app-console-grid) 0 1px, transparent 1px 25%);
+}
+
+/* ---------- Konsole: der Arbeitsbereich ist ein Gerät ---------- */
+#app :is(.app-page .app-container, .gallery-page .gallery-content, .faq-page .faq-console) {
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--app-console-border);
+  border-radius: 26px;
+  background: linear-gradient(180deg, var(--app-console-top), var(--app-console-bottom));
+  box-shadow: var(--app-console-shadow), var(--app-console-inset);
+  color: var(--app-console-text);
+}
+
+#app .app-page .app-container {
+  margin: var(--ds-space-5) var(--ds-space-4) var(--ds-space-8);
+  /* Die Leisten kleben mit Abstand zur Konsolenkante unter der Navigation. */
+  --workspace-top: calc(var(--app-nav-height) + 14px);
+}
+
+#app .gallery-page .gallery-content {
+  /* Die Konsole umschliesst nur ihren Inhalt, statt die Seite auszufüllen. */
+  flex: 0 1 auto;
+  width: calc(100% - 2 * var(--ds-space-4));
+  margin: var(--ds-space-6) auto var(--ds-space-12);
+}
+
+#app :is(.app-page, .gallery-page, .faq-page) :focus-visible {
+  outline: 2px solid var(--app-console-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Seitenleisten: Bildschirm-Module ---------- */
+#app .app-page .app-container > :is(.sidebar, .edit-panel, .gen-adjust) {
+  height: calc(100vh - var(--workspace-top) - 14px);
+  border: 1px solid var(--app-console-screen-border);
+  border-radius: 14px;
+  background: linear-gradient(
+    180deg,
+    var(--app-console-screen-top),
+    var(--app-console-screen-bottom)
+  );
+  box-shadow: var(--app-console-screen-shadow);
+}
+
+/* ---------- Titelschild: Navy mit weisser Überschrift ---------- */
+#app .app-page :is(.sidebar, .edit-panel, .gen-adjust) > .panel-header,
+#app .gallery-page .gallery-toolbar,
+#app .faq-page .faq-hero {
+  border: 1px solid var(--app-console-plate-border);
+  border-radius: 12px;
+  background: var(--kce-console-plate);
+  box-shadow: var(--app-console-plate-shadow);
+  color: var(--app-console-plate-text);
+}
+
+#app .app-page :is(.sidebar, .edit-panel, .gen-adjust) > .panel-header {
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+
+#app .app-page .panel-header .panel-title,
+#app .gallery-page .gallery-title,
+#app .faq-page .faq-title {
+  color: var(--app-console-plate-text);
+}
+
+#app .gallery-page .gallery-intro,
+#app .faq-page .faq-subtitle {
+  color: var(--app-console-plate-sub);
+}
+
+#app
+  :is(.app-page .panel-header, .gallery-page .gallery-toolbar, .faq-page .faq-hero)
+  :focus-visible {
+  outline-color: var(--app-console-plate-focus);
+}
+
+#app .gallery-page .gallery-toolbar {
+  padding: 12px 18px;
+}
+
+#app .faq-page .faq-hero {
+  max-width: none;
+  margin: 0;
+  padding: var(--ds-space-10) var(--ds-space-6);
+}
+
+/* ---------- Abschnitte: Display-Flächen mit Navy-Etikett ---------- */
+#app .app-page :is(.sidebar, .edit-panel, .gen-adjust) .panel-section {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--app-console-lcd-border);
+  border-radius: 10px;
+  background: var(--app-console-lcd);
+}
+
+#app .app-page :is(.sidebar, .edit-panel, .gen-adjust) .panel-section--first {
+  margin-top: 0;
+}
+
+#app .app-page .panel-section-title {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--app-console-label-bg);
+  color: var(--app-console-label-text);
+}
+
+/* ---------- Arbeitsfläche, Galerie-Raster, leere Galerie: Display mit Raster ---------- */
+#app .app-page .app-container > :is(.workspace-main, .main-content),
+#app .gallery-page :is(.gallery-grid, .gallery-empty) {
+  border: 1px solid var(--app-console-lcd-border);
+  border-radius: 14px;
+  background: var(--kce-console-grid), var(--app-console-lcd);
+}
+
+#app .app-page .app-container > .main-content.file-dragging {
+  border-color: var(--app-console-focus);
+  box-shadow: inset 0 0 0 2px var(--app-console-focus);
+}
+
+#app .gallery-page .gallery-grid {
+  padding: 14px;
+}
+
+/* Galerie-Karten: Bildschirm-Module */
+#app .gallery-page .gallery-item {
+  border-color: var(--app-console-screen-border);
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    var(--app-console-screen-top),
+    var(--app-console-screen-bottom)
+  );
+  box-shadow: var(--app-console-screen-shadow);
+}
+
+#app .gallery-page .gallery-upload {
+  border-radius: 10px;
+}
+
+/* ---------- FAQ: Fragen als Display-Flächen ---------- */
+#app .faq-page .faq-console {
+  display: grid;
+  max-width: 1000px;
+  margin: var(--ds-space-6) auto var(--ds-space-12);
+  width: calc(100% - 2 * var(--ds-space-4));
+}
+
+#app .faq-page :is(.faq-content, .faq-cta) {
+  max-width: none;
+  margin: 0;
+  padding: var(--ds-space-6);
+  border: 1px solid var(--app-console-screen-border);
+  border-radius: 14px;
+  background: linear-gradient(
+    180deg,
+    var(--app-console-screen-top),
+    var(--app-console-screen-bottom)
+  );
+  box-shadow: var(--app-console-screen-shadow);
+}
+
+#app .faq-page .faq-list {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+#app .faq-page .faq-item {
+  border-color: var(--app-console-lcd-border);
+  background: var(--app-console-lcd);
+}
+
+#app .faq-page :is(.faq-item-open, .faq-item-open:hover) {
+  border-color: var(--app-console-gold);
+}
+
+#app .faq-page .faq-icon {
+  color: var(--app-console-gold);
+}
+
+/* ---------- Konsolen-Buttons (Nebenaktionen) ---------- */
+#app
+  :is(.app-page, .gallery-page)
+  :is(
+    .export-btn:not(.export-btn-primary),
+    .btn-history,
+    .preview-btn,
+    .delete-btn,
+    .clear-btn,
+    .gallery-remove,
+    .adjust-action-btn,
+    .scope-tab:not(.scope-tab--active)
+  ) {
+  border: 1px solid var(--app-console-btn-border);
+  background: linear-gradient(180deg, var(--app-console-btn-top), var(--app-console-btn-bottom));
+  color: var(--app-console-text);
+  box-shadow: var(--app-console-raise);
+}
+
+#app
+  :is(.app-page, .gallery-page)
+  :is(
+    .export-btn:not(.export-btn-primary),
+    .btn-history,
+    .preview-btn,
+    .delete-btn,
+    .clear-btn,
+    .gallery-remove,
+    .adjust-action-btn,
+    .scope-tab:not(.scope-tab--active)
+  ):hover:not(:disabled) {
+  border-color: var(--app-console-btn-hover-border);
+  background: linear-gradient(
+    180deg,
+    var(--app-console-btn-top),
+    var(--app-console-btn-hover-bottom)
+  );
+}
+
+#app .app-page :is(.export-btn:not(.export-btn-primary), .btn-history) {
+  border-radius: 10px;
+}
+
+#app .app-page .delete-btn:hover:not(:disabled) {
+  color: var(--ds-danger);
+}
+
+/* Gewählter Reiter: Goldrahmen wie im Bildkonverter */
+#app .app-page .scope-tab--active,
+#app .app-page .scope-tab--active:not(.scope-tab--muted):hover {
+  border: 1px solid var(--app-console-gold);
+  background: var(--app-console-active-bg);
+  color: var(--app-console-gold);
+  box-shadow: inset 0 0 0 1px var(--app-console-gold);
+}
+
+/* Felder */
+#app :is(.app-page, .gallery-page) .field-select {
+  background: var(--app-console-field);
+  color: var(--app-console-text);
+}
+
+/* ---------- Hauptaktionen: heller Goldknopf ---------- */
+#app
+  :is(.app-page, .gallery-page, .faq-page, .landing-page)
+  :is(
+    .upload-area:not(.processing),
+    .export-btn-primary,
+    .hero-cta:not(.hero-cta-secondary),
+    .showcase-cta,
+    .cta-button,
+    .faq-cta-button,
+    .handoff-btn-accept
+  ) {
+  border: 1px solid var(--app-console-knob-border);
+  background: var(--app-console-knob-3);
+  background-image: linear-gradient(
+    180deg,
+    var(--app-console-knob-1) 0%,
+    var(--app-console-knob-2) 38%,
+    var(--app-console-knob-3) 62%,
+    var(--app-console-knob-4) 100%
+  );
+  color: var(--app-console-on-knob);
+  text-shadow: var(--app-console-knob-text-shadow);
+  box-shadow: var(--app-console-knob-shadow);
+}
+
+#app
+  :is(.app-page, .gallery-page, .faq-page, .landing-page)
+  :is(
+    .upload-area:not(.processing),
+    .export-btn-primary:not(:disabled),
+    .hero-cta:not(.hero-cta-secondary),
+    .showcase-cta,
+    .cta-button,
+    .faq-cta-button,
+    .handoff-btn-accept
+  ):hover,
+#app .app-page .upload-area.dragging:not(.processing) {
+  border-color: var(--app-console-knob-border);
+  background: var(--app-console-knob-hover-3);
+  background-image: linear-gradient(
+    180deg,
+    var(--app-console-knob-hover-1) 0%,
+    var(--app-console-knob-hover-2) 38%,
+    var(--app-console-knob-hover-3) 62%,
+    var(--app-console-knob-hover-4) 100%
+  );
+  color: var(--app-console-on-knob);
+}
+
+#app
+  :is(.app-page, .gallery-page, .faq-page, .landing-page)
+  :is(
+    .upload-area:not(.processing),
+    .export-btn-primary,
+    .hero-cta:not(.hero-cta-secondary),
+    .showcase-cta,
+    .cta-button,
+    .faq-cta-button,
+    .handoff-btn-accept
+  )
+  svg {
+  filter: var(--app-console-knob-icon-filter);
+}
+
+/* ---------- Regler: Schiene in Konsolengrau, goldener Schieber ---------- */
+#app .app-page input[type='range']:not(.slider-field__range--hue) {
+  background-color: var(--app-console-rail);
+}
+
+#app .app-page input[type='range']:not(.slider-field__range--hue)::-moz-range-track {
+  background-color: var(--app-console-rail);
+}
+
+#app .app-page input[type='range']::-webkit-slider-thumb {
+  width: 11px;
+  height: 22px;
+  border: 1px solid var(--app-console-knob-border);
+  border-radius: 3px;
+  background-color: var(--app-console-knob-3);
+  background-image: linear-gradient(
+    90deg,
+    var(--app-console-knob-1) 0%,
+    var(--app-console-knob-2) 38%,
+    var(--app-console-knob-3) 62%,
+    var(--app-console-knob-4) 100%
+  );
+}
+
+#app .app-page input[type='range']::-moz-range-thumb {
+  width: 11px;
+  height: 22px;
+  border: 1px solid var(--app-console-knob-border);
+  border-radius: 3px;
+  background-color: var(--app-console-knob-3);
+  background-image: linear-gradient(
+    90deg,
+    var(--app-console-knob-1) 0%,
+    var(--app-console-knob-2) 38%,
+    var(--app-console-knob-3) 62%,
+    var(--app-console-knob-4) 100%
+  );
+}
+
+@media (pointer: coarse) {
+  #app .app-page input[type='range']::-webkit-slider-thumb {
+    width: 18px;
+    height: 28px;
+  }
+
+  #app .app-page input[type='range']::-moz-range-thumb {
+    width: 18px;
+    height: 28px;
+  }
+}
+
+/* ---------- Gestapelte Ansicht ---------- */
+@media (max-width: 900px) {
+  #app .app-page .app-container {
+    margin: var(--ds-space-3) var(--ds-space-2) var(--ds-space-6);
+    padding: 8px;
+    border-radius: 18px;
+  }
+
+  #app .app-page .app-container > :is(.sidebar, .edit-panel, .gen-adjust) {
+    height: auto;
+  }
+
+  #app :is(.gallery-page .gallery-content, .faq-page .faq-console) {
+    width: calc(100% - 2 * var(--ds-space-2));
+    padding: 8px;
+    border-radius: 18px;
+  }
+}
+
+/* ---------- Mehr Kontrast gewünscht: flache Flächen, kräftige Rahmen ---------- */
+@media (prefers-contrast: more) {
+  #app :is(.app-page .app-container, .gallery-page .gallery-content, .faq-page .faq-console) {
+    --app-console-shadow: none;
+    --app-console-grid: transparent;
+    --app-console-border: var(--app-console-text);
+    --app-console-screen-border: var(--app-console-text);
+    --app-console-lcd-border: var(--app-console-text);
+    --app-console-btn-border: var(--app-console-text);
+  }
+}
+
+/* ---------- Erzwungene Farben (Windows-Kontrastmodus) ---------- */
+@media (forced-colors: active) {
+  #app
+    :is(.app-page, .gallery-page, .faq-page, .landing-page)
+    :is(
+      .upload-area,
+      .export-btn,
+      .hero-cta,
+      .showcase-cta,
+      .cta-button,
+      .faq-cta-button,
+      .handoff-btn-accept
+    ) {
+    border: 1px solid ButtonText;
+    text-shadow: none;
+  }
+
+  #app .app-page .panel-section-title {
+    border: 1px solid CanvasText;
+  }
+}
