@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useImageLoader } from '../composables/useImageLoader'
+import { useI18n } from '../composables/useI18n'
 
 const { openFile } = useImageLoader()
+const { t } = useI18n()
 const fileInput = ref<HTMLInputElement | null>(null)
 const isDragging = ref(false)
 const isProcessing = ref(false)
@@ -40,7 +42,13 @@ async function processFile(file: File) {
   <div
     class="upload-area"
     :class="{ dragging: isDragging, processing: isProcessing }"
+    role="button"
+    tabindex="0"
+    :aria-label="t('uploadImage')"
+    :aria-busy="isProcessing"
     @click="triggerUpload"
+    @keydown.enter.prevent="triggerUpload"
+    @keydown.space.prevent="triggerUpload"
     @dragover.prevent="isDragging = true"
     @dragleave="isDragging = false"
     @drop.prevent="handleDrop"
@@ -49,6 +57,7 @@ async function processFile(file: File) {
     <span v-if="isProcessing" class="upload-content">
       <svg
         class="upload-icon spinning"
+        aria-hidden="true"
         width="24"
         height="24"
         viewBox="0 0 24 24"
@@ -62,6 +71,7 @@ async function processFile(file: File) {
     <span v-else class="upload-content">
       <svg
         class="upload-icon"
+        aria-hidden="true"
         width="24"
         height="24"
         viewBox="0 0 24 24"
@@ -73,6 +83,7 @@ async function processFile(file: File) {
         <polyline points="17 8 12 3 7 8" />
         <line x1="12" y1="3" x2="12" y2="15" />
       </svg>
+      <span class="upload-label">{{ t('uploadImage') }}</span>
     </span>
   </div>
 </template>
@@ -122,6 +133,11 @@ async function processFile(file: File) {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: var(--ds-space-2);
+}
+
+.upload-label {
+  font-size: var(--ds-text-md);
 }
 
 .upload-icon {

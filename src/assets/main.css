@@ -14,6 +14,7 @@
 @import './kodini-header-stage2.css';
 @import './kodini-controls-stage3.css';
 @import './kodini-workspace-stage4.css';
+@import './kodini-console-stage5.css';
 
 /* === Schrift: Supreme in den drei genutzten Gewichten (500 = Medium,
    600 und 700 fallen auf Bold), gebündelt aus src/assets/fonts. === */
@@ -96,6 +97,63 @@
   /* Zweifarbiger Hero-Titel: Gold und Blau aus dem KodiniTools-Logo. */
   --app-hero-gold: #775115;
   --app-hero-blue: #0058a0;
+  /* Etappe 5 · Konsolen-Look aus dem Bildkonverter (kodini-console-stage5.css).
+     Konsole, Bildschirm-Module, Displays und Goldknöpfe. Werte wie im
+     Bildkonverter (--eq-*), Titelschild in Navy mit weisser Schrift (16:1).
+     Hauptaktionen: heller Goldknopf; im hellen Theme weisse Schrift mit
+     geschlossener dunkler Kontur (Entscheidung Kodini, Variante B). */
+  --app-console-top: #ffffff;
+  --app-console-bottom: #f1efe9;
+  --app-console-border: #b5ae9f;
+  --app-console-text: #14213a;
+  --app-console-muted: #3f4a60;
+  --app-console-gold: #734d10;
+  --app-console-active-bg: #f8ecd4;
+  --app-console-btn-top: #ffffff;
+  --app-console-btn-bottom: #ece9e1;
+  --app-console-btn-hover-bottom: #e2ded3;
+  --app-console-btn-border: #7d7767;
+  --app-console-btn-hover-border: #8c6a33;
+  --app-console-screen-top: #f5f3ee;
+  --app-console-screen-bottom: #e9e6de;
+  --app-console-screen-border: #b5ae9f;
+  --app-console-lcd: #fdfcfa;
+  --app-console-lcd-border: #b5ae9f;
+  --app-console-grid: rgb(20 33 58 / 0.05);
+  --app-console-field: #ffffff;
+  --app-console-focus: #0058a0;
+  --app-console-rail: #5a6373;
+  --app-console-shadow: 0 24px 48px -28px rgb(40 30 10 / 0.35);
+  --app-console-inset: inset 0 1px 0 #ffffff;
+  --app-console-raise: 0 1px 2px rgb(20 33 58 / 0.12);
+  --app-console-screen-shadow: inset 0 1px 0 #ffffff;
+  --app-console-plate-a: #14213a;
+  --app-console-plate-b: #1b2a47;
+  --app-console-plate-line: rgb(255 255 255 / 0.035);
+  --app-console-plate-border: #0a1324;
+  --app-console-plate-text: #ffffff;
+  --app-console-plate-sub: #69dce8;
+  --app-console-plate-focus: #69dce8;
+  --app-console-plate-shadow: 0 2px 6px rgb(20 33 58 / 0.18);
+  --app-console-label-bg: #14213a;
+  --app-console-label-text: #ffffff;
+  --app-console-knob-1: #f7dca0;
+  --app-console-knob-2: #d9a856;
+  --app-console-knob-3: #b07a2c;
+  --app-console-knob-4: #e2b56a;
+  --app-console-knob-hover-1: #fbe6b8;
+  --app-console-knob-hover-2: #e2b56a;
+  --app-console-knob-hover-3: #bd8838;
+  --app-console-knob-hover-4: #ebc17c;
+  --app-console-knob-border: #7a5218;
+  --app-console-knob-contour: #4a2f0a;
+  --app-console-on-knob: #ffffff;
+  --app-console-knob-text-shadow:
+    1px 0 0 #4a2f0a, -1px 0 0 #4a2f0a, 0 1px 0 #4a2f0a, 0 -1px 0 #4a2f0a, 1px 1px 0 #4a2f0a,
+    -1px -1px 0 #4a2f0a, 1px -1px 0 #4a2f0a, -1px 1px 0 #4a2f0a;
+  --app-console-knob-icon-filter: drop-shadow(1px 0 0 #4a2f0a) drop-shadow(-1px 0 0 #4a2f0a)
+    drop-shadow(0 1px 0 #4a2f0a) drop-shadow(0 -1px 0 #4a2f0a);
+  --app-console-knob-shadow: 0 2px 4px rgb(20 33 58 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.25);
   color-scheme: light;
 }
 
@@ -104,6 +162,37 @@
   --app-stage1-cyan: #69d7e9;
   --app-hero-gold: #e6bc76;
   --app-hero-blue: #48a0d8;
+  /* Etappe 5 · Konsole im dunklen Theme (Werte wie Bildkonverter). */
+  --app-console-top: #23262d;
+  --app-console-bottom: #16181d;
+  --app-console-border: #3b4658;
+  --app-console-text: #eef1f5;
+  --app-console-muted: #a3acb9;
+  --app-console-gold: #e9c27c;
+  --app-console-active-bg: #2a2c31;
+  --app-console-btn-top: #3c3f46;
+  --app-console-btn-bottom: #2a2c31;
+  --app-console-btn-hover-bottom: #33363c;
+  --app-console-btn-border: #727884;
+  --app-console-screen-top: #3a3c42;
+  --app-console-screen-bottom: #26282d;
+  --app-console-screen-border: #4a4d55;
+  --app-console-lcd: #151a22;
+  --app-console-lcd-border: #0c0f14;
+  --app-console-grid: rgb(255 255 255 / 0.035);
+  --app-console-field: #151a22;
+  --app-console-focus: #69dce8;
+  --app-console-rail: #6b717c;
+  --app-console-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.6);
+  --app-console-inset: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  --app-console-raise: inset 0 1px 0 rgb(255 255 255 / 0.1);
+  --app-console-screen-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 2px 8px rgb(0 0 0 / 0.4);
+  --app-console-plate-shadow: 0 4px 14px rgb(0 0 0 / 0.35);
+  --app-console-label-bg: #0a1324;
+  --app-console-on-knob: #2a1a04;
+  --app-console-knob-text-shadow: none;
+  --app-console-knob-icon-filter: none;
+  --app-console-knob-shadow: 0 3px 6px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.6);
   color-scheme: dark;
 }
 

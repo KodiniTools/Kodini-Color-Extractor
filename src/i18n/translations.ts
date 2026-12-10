@@ -330,6 +330,7 @@ export const translations = {
 
     faqCtaTitle: 'Still have questions? Try it yourself!',
     faqCtaButton: 'Open Color Extractor',
+    uploadImage: 'Upload image',
 
     // SEO meta (page titles & descriptions)
     metaTitleHome: 'Color Palette from Image – Kodini Color Extractor',
@@ -680,6 +681,7 @@ export const translations = {
 
     faqCtaTitle: 'Noch Fragen? Probieren Sie es selbst aus!',
     faqCtaButton: 'Color Extractor öffnen',
+    uploadImage: 'Bild hochladen',
 
     // SEO meta (page titles & descriptions)
     metaTitleHome: 'Farbpalette aus Bild erstellen – Kodini Color Extractor',

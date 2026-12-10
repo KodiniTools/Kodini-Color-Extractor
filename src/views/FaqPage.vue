@@ -27,49 +27,64 @@ const faqCount = 10
   <div class="faq-page">
     <LandingNav />
 
-    <section class="faq-hero">
-      <h1 class="faq-title">{{ t('faqTitle') }}</h1>
-      <p class="faq-subtitle">{{ t('faqSubtitle') }}</p>
-    </section>
+    <main class="faq-console">
+      <section class="faq-hero">
+        <h1 class="faq-title">{{ t('faqTitle') }}</h1>
+        <p class="faq-subtitle">{{ t('faqSubtitle') }}</p>
+      </section>
 
-    <section class="faq-content">
-      <div class="faq-list">
-        <div
-          v-for="i in faqCount"
-          :key="i"
-          class="faq-item"
-          :class="{ 'faq-item-open': isOpen(i) }"
-        >
-          <button class="faq-question" @click="toggleItem(i)">
-            <span>{{ t(`faq${i}Question`) }}</span>
-            <svg
-              class="faq-icon"
-              :class="{ 'faq-icon-rotated': isOpen(i) }"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.75"
+      <section class="faq-content">
+        <div class="faq-list">
+          <div
+            v-for="i in faqCount"
+            :key="i"
+            class="faq-item"
+            :class="{ 'faq-item-open': isOpen(i) }"
+          >
+            <button
+              :id="`faq-question-${i}`"
+              class="faq-question"
+              :aria-expanded="isOpen(i)"
+              :aria-controls="`faq-answer-${i}`"
+              @click="toggleItem(i)"
             >
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </button>
-          <div class="faq-answer" v-show="isOpen(i)">
-            <p>{{ t(`faq${i}Answer`) }}</p>
+              <span>{{ t(`faq${i}Question`) }}</span>
+              <svg
+                class="faq-icon"
+                :class="{ 'faq-icon-rotated': isOpen(i) }"
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div
+              v-show="isOpen(i)"
+              :id="`faq-answer-${i}`"
+              class="faq-answer"
+              role="region"
+              :aria-labelledby="`faq-question-${i}`"
+            >
+              <p>{{ t(`faq${i}Answer`) }}</p>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="faq-cta">
-      <div class="faq-cta-content">
-        <h2>{{ t('faqCtaTitle') }}</h2>
-        <router-link to="/app" class="faq-cta-button">
-          {{ t('faqCtaButton') }}
-        </router-link>
-      </div>
-    </section>
+      <section class="faq-cta">
+        <div class="faq-cta-content">
+          <h2>{{ t('faqCtaTitle') }}</h2>
+          <router-link to="/app" class="faq-cta-button">
+            {{ t('faqCtaButton') }}
+          </router-link>
+        </div>
+      </section>
+    </main>
   </div>
 </template>
 
