@@ -159,7 +159,7 @@ describe('Design Etappe 5 · Kontrast (WCAG 2.1 AA)', () => {
     }
   })
 
-  it('legt den Goldknopf auf alle Hauptaktionen, auch auf der Landingpage', () => {
+  it('legt den Hellgold-Button auf alle Hauptaktionen, auch auf der Landingpage', () => {
     for (const selector of [
       '.upload-area:not(.processing)',
       '.export-btn-primary',
@@ -172,7 +172,7 @@ describe('Design Etappe 5 · Kontrast (WCAG 2.1 AA)', () => {
       expect(stage5).toContain(selector)
     }
     expect(stage5).toMatch(/:is\(\.app-page, \.gallery-page, \.faq-page, \.landing-page\)/)
-    expect(stage5).toMatch(/text-shadow: var\(--app-console-knob-text-shadow\);/)
+    expect(stage5).toMatch(/text-shadow: var\(--app-btn-gold-contour\);/)
   })
 })
 

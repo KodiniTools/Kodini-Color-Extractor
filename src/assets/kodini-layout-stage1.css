@@ -86,16 +86,7 @@
   text-align: start;
 }
 
-#app .landing-page :is(.hero-cta:not(.hero-cta-secondary), .showcase-cta, .cta-button) {
-  background: var(--kce-gold-fill);
-  background-image: var(--app-stage1-gold-grad);
-  color: var(--kce-on-gold);
-}
-
-#app .landing-page :is(.hero-cta:not(.hero-cta-secondary), .showcase-cta, .cta-button):hover {
-  background: var(--kce-gold-hover);
-  background-image: var(--app-stage1-gold-grad-hover);
-}
+/* Hauptbuttons der Landingpage: Hellgold-Regel in kodini-console-stage5.css. */
 
 @media (max-width: 900px) {
   #app .landing-page .hero-intro {

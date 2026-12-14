@@ -88,17 +88,37 @@ html body > nav.global-nav .global-nav-theme-toggle:hover {
   border-color: var(--kce-nav-tint);
 }
 
+/* Aktiver Sprachbutton: Hellgold wie die Hauptbuttons (--app-btn-gold-*). */
 html body > nav.global-nav:not(#app):not(#app-layer):not(#kce-nav) .global-nav-lang-btn.active {
-  background-color: var(--kce-nav-gold) !important;
-  background-image: var(--app-stage1-gold-grad) !important;
-  color: var(--app-stage1-on-gold) !important;
+  box-shadow: inset 0 0 0 1px var(--app-btn-gold-border);
+  background-color: var(--app-btn-gold-2) !important;
+  background-image: linear-gradient(
+    180deg,
+    var(--app-btn-gold-1) 0%,
+    var(--app-btn-gold-2) 45%,
+    var(--app-btn-gold-3) 100%
+  ) !important;
+  color: var(--app-btn-gold-text) !important;
+  text-shadow: var(--app-btn-gold-contour);
 }
 
 html
   body
   > nav.global-nav:not(#app):not(#app-layer):not(#kce-nav)
   .global-nav-lang-btn.active:hover {
-  background-image: var(--app-stage1-gold-grad-hover) !important;
+  background-image: linear-gradient(
+    180deg,
+    var(--app-btn-gold-hover-1) 0%,
+    var(--app-btn-gold-hover-2) 45%,
+    var(--app-btn-gold-hover-3) 100%
+  ) !important;
+}
+
+@media (forced-colors: active) {
+  html body > nav.global-nav .global-nav-lang-btn.active {
+    border: 1px solid ButtonText;
+    text-shadow: none;
+  }
 }
 
 @media (max-width: 768px) {

@@ -168,14 +168,11 @@ describe('Komponenten nutzen nur die Tokens', () => {
     expect([...used].filter((name) => !defined.includes(name))).toEqual([])
   })
 
-  it('zeichnen keine Verläufe mit Farbwerten (nur Farbton-Regler und Goldbutton-Token)', () => {
+  it('zeichnen keine Verläufe mit Farbwerten (nur Farbton-Regler)', () => {
     const hits: string[] = []
     for (const [file, css] of Object.entries(styleSources())) {
-      // Der Goldbutton-Verlauf ist KodiniTools-Standard und steht nur als Token in main.css.
-      const source =
-        file === 'assets/main.css'
-          ? css.replace(/--app-stage1-gold-grad(?:-hover)?:\s*linear-gradient\([^;]*\);/g, '')
-          : css
+      // Goldbuttons bauen ihren Verlauf in kodini-console-stage5.css aus Tokens.
+      const source = css
       for (const match of source.matchAll(/gradient\(([^;]*)/g)) {
         if (/#|rgba?\(/.test(match[1])) hits.push(file)
       }
