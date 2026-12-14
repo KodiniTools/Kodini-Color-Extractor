@@ -175,12 +175,8 @@ describe('Hellgold-Buttons · Regeln', () => {
     }
   })
 
-  it('der aktive Sprachbutton der globalen Navigation ist Hellgold', () => {
-    const start = stage2.indexOf('.global-nav-lang-btn.active {')
-    const block = stage2.slice(start, stage2.indexOf('}', start))
-    expect(block).toMatch(/var\(--app-btn-gold-1\)/)
-    expect(block).toMatch(/color: var\(--app-btn-gold-text\) !important;/)
-    expect(block).toMatch(/text-shadow: var\(--app-btn-gold-contour\);/)
+  it('der aktive Sprachbutton der globalen Navigation kommt nur aus dem Home-Partial', () => {
+    expect(stage2).not.toContain('.global-nav-lang-btn')
     expect(stage2).not.toMatch(/--app-stage1-gold-grad/)
   })
 })
