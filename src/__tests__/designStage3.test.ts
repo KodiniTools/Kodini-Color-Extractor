@@ -58,12 +58,10 @@ describe('Design Etappe 3', () => {
     )
   })
 
-  it('färbt Hauptaktionen dunkelgold mit weisser Schrift', () => {
+  it('überlässt die Hauptaktionen der Hellgold-Regel aus Etappe 5', () => {
     expect(stage3).toMatch(/--kce-gold-hover:\s*var\(--app-stage1-gold-hover\)/)
-    const primary = stage3.match(/\.export-btn-primary,[^{]*\) \{([^}]*)\}/)?.[1] ?? ''
-    expect(primary).toMatch(/background:\s*var\(--kce-nav-gold\)/)
-    expect(primary).toMatch(/background-image:\s*var\(--app-stage1-gold-grad\)/)
-    expect(primary).toMatch(/color:\s*var\(--app-stage1-on-gold\)/)
+    expect(stage3).not.toMatch(/\.export-btn-primary,[^{]*\) \{/)
+    expect(stage3).not.toMatch(/--app-stage1-gold-grad/)
   })
 
   it('lässt den Farbton-Regler beim Farbkreis', () => {

@@ -39,10 +39,19 @@ for (const theme of ['light', 'dark'] as const) {
     expect(await bg(page, '.global-nav-links.is-open')).not.toBe(TRANSPARENT)
     expect(await bg(page, '.global-nav-theme-toggle')).not.toBe(TRANSPARENT)
 
-    // Aktive Sprache: dunkelgold mit weisser Schrift.
+    // Aktive Sprache: Hellgold; hell weisse Schrift mit Kontur, dunkel Schrift #2a1a04.
     const active = page.locator('.global-nav-lang-btn.active')
-    await expect(active).toHaveCSS('background-color', 'rgb(143, 99, 32)')
-    await expect(active).toHaveCSS('color', 'rgb(255, 255, 255)')
+    await expect(active).toHaveCSS(
+      'background-color',
+      theme === 'light' ? 'rgb(236, 214, 174)' : 'rgb(227, 199, 152)'
+    )
+    await expect(active).toHaveCSS(
+      'color',
+      theme === 'light' ? 'rgb(255, 255, 255)' : 'rgb(42, 26, 4)'
+    )
+    const shadow = await active.evaluate((el) => getComputedStyle(el).textShadow)
+    if (theme === 'light') expect(shadow).toContain('rgb(42, 26, 4)')
+    else expect(shadow).toBe('none')
 
     // Die sticky Leiste liegt im Fluss: kein zusätzlicher Abstand über #app.
     await expect(page.locator('#app')).toHaveCSS('padding-top', '0px')
