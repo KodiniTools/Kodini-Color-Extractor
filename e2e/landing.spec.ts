@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test'
 test.describe('Landing page', () => {
   test('loads successfully', async ({ page }) => {
     await page.goto('/kodini-color-extractor/')
-    await expect(page).toHaveTitle(/Kodini Color Extractor/)
+    await expect(page).toHaveTitle(/Kodini Farbextraktor/)
   })
 
   test('navigates to /app when CTA button is clicked', async ({ page }) => {

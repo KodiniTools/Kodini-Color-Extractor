@@ -7,7 +7,7 @@ test.describe('SEO head management', () => {
   test('landing page exposes localized meta, canonical and OG tags', async ({ page }) => {
     await page.goto('/kodini-color-extractor/')
 
-    await expect(page).toHaveTitle(/Kodini Color Extractor/)
+    await expect(page).toHaveTitle('Farbpalette aus Bild erstellen – Kodini Farbextraktor')
 
     const desc = await attr(page, 'meta[name="description"]', 'content')
     expect(desc && desc.length).toBeGreaterThan(50)
@@ -30,7 +30,7 @@ test.describe('SEO head management', () => {
     await page.goto('/kodini-color-extractor/')
     await page.goto('/kodini-color-extractor/faq')
 
-    await expect(page).toHaveTitle('Häufige Fragen – Kodini Color Extractor')
+    await expect(page).toHaveTitle('Häufige Fragen – Kodini Farbextraktor')
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
       'https://kodinitools.com/kodini-color-extractor/faq'
