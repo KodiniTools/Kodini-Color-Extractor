@@ -52,7 +52,7 @@ test.describe('Extractor: image input and markers', () => {
       buffer: Buffer.from('not decodable'),
     })
     await expect(
-      page.getByText('Dieses Bild kann Ihr Browser nicht lesen.', { exact: false })
+      page.getByText('Dieses Bild kann dein Browser nicht lesen.', { exact: false })
     ).toBeVisible()
     await expect(page.locator('.preview-image')).toHaveCount(0)
     await expect(page.locator('.color-item:not(.placeholder)')).toHaveCount(0)

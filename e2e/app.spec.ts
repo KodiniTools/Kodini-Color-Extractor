@@ -26,7 +26,7 @@ test.describe('App page', () => {
   }) => {
     await page.goto('/kodini-color-extractor/app')
     await expect(page.locator('h1')).toHaveText('Kodini Farbextraktor')
-    await expect(page).toHaveTitle('Kodini Farbextraktor – Farben aus Ihrem Bild wählen')
+    await expect(page).toHaveTitle('Kodini Farbextraktor – Farben aus deinem Bild wählen')
 
     const section = page.locator('section.tool-info')
     await section.scrollIntoViewIfNeeded()

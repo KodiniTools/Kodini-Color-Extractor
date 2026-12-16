@@ -396,7 +396,7 @@ export const translations = {
     colorCountLabel: 'Anzahl Farben',
     formatLabel: 'Format',
     paletteTitle: 'Extrahierte Farben',
-    placeholderText: 'Laden Sie ein Bild hoch, um zu beginnen',
+    placeholderText: 'Lade ein Bild hoch, um zu beginnen',
     placeholderHint: 'Hierher ziehen, mit Strg+V einfügen oder auf das Hochladen-Symbol klicken',
     exportTitle: 'Export',
     downloadImage: 'Als Bild herunterladen',
@@ -432,8 +432,8 @@ export const translations = {
     clipboardError: 'Zugriff auf Zwischenablage fehlgeschlagen',
     downloadStarted: 'Download gestartet',
     imageUnreadable:
-      'Dieses Bild kann Ihr Browser nicht lesen. Speichern Sie es als JPG, PNG oder WebP und laden Sie es erneut.',
-    notAnImage: 'Die Datei ist kein Bild. Bitte wählen Sie eine Bilddatei.',
+      'Dieses Bild kann dein Browser nicht lesen. Speichere es als JPG, PNG oder WebP und lade es erneut.',
+    notAnImage: 'Die Datei ist kein Bild. Bitte wähle eine Bilddatei.',
     // Keyboard hints
     // Tooltips
     doubleClickToCopy: 'Doppelklick zum Kopieren',
@@ -458,20 +458,19 @@ export const translations = {
 
     // Gallery
     galleryTitle: 'Galerie',
-    galleryIntro:
-      'Sammeln Sie hier Bilder und klicken Sie eines an, um seine Farben zu extrahieren.',
+    galleryIntro: 'Sammle hier Bilder und klicke eines an, um seine Farben zu extrahieren.',
     gallerySelectHint: 'Klicken, um Farben aus diesem Bild zu extrahieren',
     galleryEmpty: 'Noch keine Bilder in der Galerie',
     galleryEmptyHint:
-      'Laden Sie Bilder hoch oder senden Sie sie aus anderen Kodini Tools, z. B. der Bildergalerie.',
+      'Lade Bilder hoch oder sende sie aus anderen Kodini Tools, z. B. der Bildergalerie.',
     galleryUploadTitle: 'Bilder hinzufügen',
     galleryUploadHint: 'Hierher ziehen oder klicken, auch mehrere Bilder auf einmal',
     galleryAddedOne: '1 Bild hinzugefügt',
     galleryAdded: '{count} Bilder hinzugefügt',
     gallerySkippedOne:
-      '1 Datei wurde übersprungen: kein Bild oder ein Format, das Ihr Browser nicht lesen kann',
+      '1 Datei wurde übersprungen: kein Bild oder ein Format, das dein Browser nicht lesen kann',
     gallerySkipped:
-      '{count} Dateien wurden übersprungen: keine Bilder oder Formate, die Ihr Browser nicht lesen kann',
+      '{count} Dateien wurden übersprungen: keine Bilder oder Formate, die dein Browser nicht lesen kann',
     galleryRemove: 'Aus der Galerie entfernen',
     galleryClear: 'Galerie leeren',
     galleryImage: 'Bild',
@@ -489,7 +488,7 @@ export const translations = {
     heroTitleLead: 'Farbpaletten aus jedem Bild',
     heroTitleRest: 'extrahieren',
     heroSubtitle:
-      'Ein kostenloses, datenschutzfreundliches Tool, das vollständig in Ihrem Browser läuft. Keine Uploads, kein Tracking - nur reine Farbextraktion.',
+      'Ein kostenloses, datenschutzfreundliches Tool, das vollständig in deinem Browser läuft. Keine Uploads, kein Tracking - nur reine Farbextraktion.',
     heroCta: 'Farben extrahieren',
     heroCtaSecondary: 'Farbgenerator öffnen',
     heroImageAlt:
@@ -497,19 +496,19 @@ export const translations = {
 
     // Querverweise zwischen Extractor-App und Generator
     crossLinkToGeneratorText: 'Kein Bild zur Hand?',
-    crossLinkToGeneratorCta: 'Probieren Sie den Farbgenerator',
-    crossLinkToAppText: 'Sie haben ein Bild?',
+    crossLinkToGeneratorCta: 'Probiere den Farbgenerator',
+    crossLinkToAppText: 'Du hast ein Bild?',
     crossLinkToAppCta: 'Farben mit dem Kodini Farbextraktor extrahieren',
 
     // Color Generator Page
     genTitle: 'Farbpaletten-Generator',
     genSubtitle:
-      'Erstellen Sie im Handumdrehen harmonische Farbpaletten. Drücken Sie die Leertaste zum Generieren, sperren Sie Ihre Lieblingsfarben und kopieren Sie jeden Farbwert mit einem Klick.',
+      'Erstelle im Handumdrehen harmonische Farbpaletten. Drücke die Leertaste zum Generieren, sperre deine Lieblingsfarben und kopiere jeden Farbwert mit einem Klick.',
     genHarmony: 'Harmonie',
     genCount: 'Farben',
     genGenerate: 'Generieren',
     genCopyAll: 'Alle kopieren',
-    genSpaceHint: 'Tipp: Drücken Sie die Leertaste für eine neue Palette.',
+    genSpaceHint: 'Tipp: Drücke die Leertaste für eine neue Palette.',
     genLock: 'Farbe sperren',
     genUnlock: 'Farbe entsperren',
     genClickCopy: 'Klicken zum Kopieren des Farbwerts',
@@ -566,7 +565,7 @@ export const translations = {
     libraryTitle: 'Meine Paletten',
     libraryClose: 'Meine Paletten schließen',
     libraryIntro:
-      'Paletten, die Sie kopieren, herunterladen oder teilen, erscheinen hier automatisch. Markieren Sie die, die Sie behalten möchten, als Favorit. Alles bleibt in diesem Browser.',
+      'Paletten, die du kopierst, herunterlädst oder teilst, erscheinen hier automatisch. Markiere die, die du behalten möchtest, als Favorit. Alles bleibt in diesem Browser.',
     librarySaveCurrent: 'Aktuelle Palette merken',
     librarySavedCurrent: 'Aktuelle Palette gemerkt',
     librarySaved: 'Palette als Favorit gemerkt',
@@ -584,17 +583,17 @@ export const translations = {
     libraryNotPersistent:
       'Dieser Browser erlaubt hier kein Speichern, die Liste geht beim Neuladen verloren.',
     genAdjustments: 'Anpassungen',
-    genAdjustScope: 'Wählen Sie, welche Farben angepasst werden',
+    genAdjustScope: 'Wähle, welche Farben angepasst werden',
     genScopeAll: 'Alle Farben',
     genScopeColor: 'Farbe {n}',
     genLockedHint: 'Diese Farbe ist gesperrt. Zum Anpassen entsperren.',
     genUnlockAllHint: 'Erneut klicken, um alle Farben zu entsperren',
     genPickColor: 'Farbe wählen',
-    genPickHint: 'Klicken Sie ein Farbfeld an, um es zu wählen oder anzupassen.',
+    genPickHint: 'Klicke ein Farbfeld an, um es zu wählen oder anzupassen.',
     genClearScope: 'Auswahl aufheben',
     genCopySelected: 'Ausgewählte kopieren',
     genSelectedCount: '{n} ausgewählt',
-    genMultiHint: 'Klicken Sie mehrere Farbfelder an, um sie gemeinsam auszuwählen und anzupassen.',
+    genMultiHint: 'Klicke mehrere Farbfelder an, um sie gemeinsam auszuwählen und anzupassen.',
     genSectionCreate: 'Erstellen',
     genSectionPick: 'Auswahl',
     genSectionFilters: 'Filter',
@@ -633,55 +632,53 @@ export const translations = {
     // Landing Page - Features
     feature1Title: 'Drag & Drop Upload',
     feature1Desc:
-      'Ziehen Sie Ihr Bild einfach in den Browser oder fügen Sie es aus der Zwischenablage ein. Unterstützt alle gängigen Bildformate, die Ihr Browser anzeigen kann.',
+      'Ziehe dein Bild einfach in den Browser oder füge es aus der Zwischenablage ein. Unterstützt alle gängigen Bildformate, die dein Browser anzeigen kann.',
     feature2Title: 'Präzise Farbauswahl',
     feature2Desc:
-      'Ziehen Sie die Farbpunkte direkt auf dem Bild, um exakte Farben pixelgenau auszuwählen.',
+      'Ziehe die Farbpunkte direkt auf dem Bild, um exakte Farben pixelgenau auszuwählen.',
     feature3Title: 'Mehrere Exportformate',
     feature3Desc:
-      'Exportieren Sie als HEX, RGB, HSL, CSS-Variablen, Tailwind, Design Tokens und mehr. Download als Datei oder als gestaltetes Palettenbild.',
+      'Exportiere als HEX, RGB, HSL, CSS-Variablen, Tailwind, Design Tokens und mehr. Download als Datei oder als gestaltetes Palettenbild.',
 
     // Landing Page - Generator Showcase
     genShowcaseTag: 'Neu: Farbgenerator',
     genShowcaseTitle: 'Harmonische Farbpaletten in Sekunden generieren',
     genShowcaseDesc:
-      'Kein Bild zur Hand? Erstellen Sie Farbschemata komplett von Grund auf. Der Generator baut ausgewogene Paletten nach bewährter Farblehre - ideal für Branding, UI-Design, Illustrationen und Moodboards.',
+      'Kein Bild zur Hand? Erstelle Farbschemata komplett von Grund auf. Der Generator baut ausgewogene Paletten nach bewährter Farblehre - ideal für Branding, UI-Design, Illustrationen und Moodboards.',
     genShowcasePoint1:
       'Fünf Harmonien der Farbtheorie (Zufällig, Monochrom, Analog, Komplementär, Triadisch) und fünf Stil-Vorlagen (Pastell, Neon, Erdtöne, Sonnenuntergang, Dark UI).',
     genShowcasePoint2:
-      'Sperren Sie Ihre Lieblingsfarben und drücken Sie die Leertaste, um den Rest neu zu mischen.',
-    genShowcasePoint3:
-      'Kopieren Sie jeden Farbwert mit einem Klick oder die ganze Palette auf einmal.',
+      'Sperre deine Lieblingsfarben und drücke die Leertaste, um den Rest neu zu mischen.',
+    genShowcasePoint3: 'Kopiere jeden Farbwert mit einem Klick oder die ganze Palette auf einmal.',
     genShowcaseCta: 'Farbgenerator öffnen',
     genShowcaseImageAlt:
       'Kodini Farbpaletten-Generator mit einem harmonischen Fünf-Farben-Schema und HEX-Codes: Teal #2A9D8F, Slate #264653, Sand #E9C46A, Amber #F4A261 und Coral #E76F51.',
 
     // Landing Page - Details
     detailsTitle: 'Alle Funktionen im Überblick',
-    detailsSubtitle: 'Professionelle Farbextraktion mit allem, was Sie brauchen.',
+    detailsSubtitle: 'Professionelle Farbextraktion mit allem, was du brauchst.',
 
     detail1Title: 'Bildbearbeitung',
-    detail1Desc: 'Passen Sie Helligkeit, Kontrast, Sättigung und Farbton in Echtzeit an.',
+    detail1Desc: 'Passe Helligkeit, Kontrast, Sättigung und Farbton in Echtzeit an.',
     detail2Title: 'Bis zu 20 Farben',
-    detail2Desc: 'Extrahieren Sie zwischen 1 und 20 dominante Farben aus Ihrem Bild.',
+    detail2Desc: 'Extrahiere zwischen 1 und 20 dominante Farben aus deinem Bild.',
     detail3Title: 'Einfache Bedienung',
     detail3Desc: 'Intuitive Oberfläche mit Tastaturkürzeln für Power-User.',
     detail4Title: '100% Privat',
-    detail4Desc: 'Die gesamte Verarbeitung erfolgt lokal. Ihre Bilder verlassen nie Ihr Gerät.',
+    detail4Desc: 'Die gesamte Verarbeitung erfolgt lokal. Deine Bilder verlassen nie dein Gerät.',
     detail5Title: 'Tastaturkürzel',
-    detail5Desc:
-      'Navigieren Sie mit den Pfeiltasten, kopieren Sie mit Strg+C, fügen Sie Bilder mit Strg+V ein.',
+    detail5Desc: 'Navigiere mit den Pfeiltasten, kopiere mit Strg+C, füge Bilder mit Strg+V ein.',
     detail6Title: 'Responsives Design',
     detail6Desc: 'Funktioniert auf Desktop, Tablet und mobilen Geräten.',
 
     // Landing Page - CTA
     ctaTitle: 'Bereit, Farben zu extrahieren?',
-    ctaSubtitle: 'Keine Registrierung erforderlich. Starten Sie sofort mit dem Tool.',
+    ctaSubtitle: 'Keine Registrierung erforderlich. Starte sofort mit dem Tool.',
     ctaButton: 'Kodini Farbextraktor starten',
 
     // FAQ Page
     faqTitle: 'Häufig gestellte Fragen',
-    faqSubtitle: 'Alles, was Sie über den Kodini Farbextraktor wissen müssen.',
+    faqSubtitle: 'Alles, was du über den Kodini Farbextraktor wissen musst.',
 
     faq1Question: 'Ist der Kodini Farbextraktor kostenlos?',
     faq1Answer:
@@ -689,23 +686,23 @@ export const translations = {
 
     faq2Question: 'Werden meine Bilder auf einen Server hochgeladen?',
     faq2Answer:
-      'Nein, Ihre Bilder werden nirgendwo hochgeladen. Die gesamte Verarbeitung erfolgt direkt in Ihrem Browser mit der HTML5 Canvas API. Ihre Bilder und extrahierten Farben bleiben vollständig privat auf Ihrem Gerät.',
+      'Nein, deine Bilder werden nirgendwo hochgeladen. Die gesamte Verarbeitung erfolgt direkt in deinem Browser mit der HTML5 Canvas API. Deine Bilder und extrahierten Farben bleiben vollständig privat auf deinem Gerät.',
 
     faq3Question: 'Welche Bildformate werden unterstützt?',
     faq3Answer:
-      'Das Tool liest alle Bildformate, die Ihr Browser anzeigen kann, etwa JPEG, PNG, WebP, GIF, BMP und AVIF. HEIC- und TIFF-Fotos kann meist nur Safari lesen; speichern Sie diese sonst als JPG oder PNG. Sie können Dateien hineinziehen, mit Strg+V aus der Zwischenablage einfügen oder über die Dateiauswahl laden.',
+      'Das Tool liest alle Bildformate, die dein Browser anzeigen kann, etwa JPEG, PNG, WebP, GIF, BMP und AVIF. HEIC- und TIFF-Fotos kann meist nur Safari lesen; speichere diese sonst als JPG oder PNG. Du kannst Dateien hineinziehen, mit Strg+V aus der Zwischenablage einfügen oder über die Dateiauswahl laden.',
 
     faq4Question: 'Wie extrahiere ich eine bestimmte Farbe aus meinem Bild?',
     faq4Answer:
-      'Nach dem Laden Ihres Bildes sehen Sie Farbpunkte auf dem Bild. Ziehen Sie einen Punkt an eine beliebige Stelle, um die exakte Farbe dieses Pixels aufzunehmen. Während des Ziehens zeigt eine Lupe die 24 × 24 Pixel um den Punkt vergrößert.',
+      'Nach dem Laden deines Bildes siehst du Farbpunkte auf dem Bild. Ziehe einen Punkt an eine beliebige Stelle, um die exakte Farbe dieses Pixels aufzunehmen. Während des Ziehens zeigt eine Lupe die 24 × 24 Pixel um den Punkt vergrößert.',
 
     faq5Question: 'Welche Exportformate sind verfügbar?',
     faq5Answer:
-      'Sie können Ihre Farbpalette in mehreren Formaten exportieren: HEX (#RRGGBB), RGB (rgb(r,g,b)), RGBA, HSL, HSLA, CSS- und SCSS-Variablen, Tailwind CSS (v4-Theme oder v3-Config), Design Tokens (JSON), GIMP/Inkscape-Paletten (.gpl) und Adobe-Farbfelder (.ase). Außerdem können Sie die Palette als Bild im PNG-, JPG- oder WebP-Format speichern.',
+      'Du kannst deine Farbpalette in mehreren Formaten exportieren: HEX (#RRGGBB), RGB (rgb(r,g,b)), RGBA, HSL, HSLA, CSS- und SCSS-Variablen, Tailwind CSS (v4-Theme oder v3-Config), Design Tokens (JSON), GIMP/Inkscape-Paletten (.gpl) und Adobe-Farbfelder (.ase). Außerdem kannst du die Palette als Bild im PNG-, JPG- oder WebP-Format speichern.',
 
     faq6Question: 'Kann ich das Bild vor der Farbextraktion anpassen?',
     faq6Answer:
-      'Ja. Im Bereich „Bildbearbeitung“ ändern Sie Helligkeit, Kontrast, Sättigung, Farbton, Weichzeichnen und Graustufen; die Farbpunkte lesen die Farben dann aus dem bearbeiteten Bild. Zoom vergrößert nur die Ansicht und ändert keine Farben.',
+      'Ja. Im Bereich „Bildbearbeitung“ änderst du Helligkeit, Kontrast, Sättigung, Farbton, Weichzeichnen und Graustufen; die Farbpunkte lesen die Farben dann aus dem bearbeiteten Bild. Zoom vergrößert nur die Ansicht und ändert keine Farben.',
 
     faq7Question: 'Funktioniert es auf mobilen Geräten?',
     faq7Answer:
@@ -713,32 +710,32 @@ export const translations = {
 
     faq8Question: 'Gibt es einen Dark Mode?',
     faq8Answer:
-      'Ja, die Anwendung unterstützt sowohl helle als auch dunkle Themes. Klicken Sie auf das Sonnen-/Mond-Symbol, um zwischen den Modi zu wechseln. Ihre Einstellung wird lokal gespeichert.',
+      'Ja, die Anwendung unterstützt sowohl helle als auch dunkle Themes. Klicke auf das Sonnen-/Mond-Symbol, um zwischen den Modi zu wechseln. Deine Einstellung wird lokal gespeichert.',
 
     faq9Question:
       'Was ist der Unterschied zwischen dem Kodini Farbextraktor und dem Farbgenerator?',
     faq9Answer:
-      'Der Kodini Farbextraktor holt die dominanten Farben aus einem Bild heraus, das Sie hochladen - ideal, um ein vorhandenes Foto oder Artwork weiterzuverwenden. Der Farbgenerator erstellt dagegen völlig neue, harmonische Paletten von Grund auf nach Farblehre - perfekt, wenn Sie kein Bild haben und einfach ein frisches Schema brauchen. Beide Tools sind kostenlos und laufen vollständig in Ihrem Browser.',
+      'Der Kodini Farbextraktor holt die dominanten Farben aus einem Bild heraus, das du hochlädst - ideal, um ein vorhandenes Foto oder Artwork weiterzuverwenden. Der Farbgenerator erstellt dagegen völlig neue, harmonische Paletten von Grund auf nach Farblehre - perfekt, wenn du kein Bild hast und einfach ein frisches Schema brauchst. Beide Tools sind kostenlos und laufen vollständig in deinem Browser.',
 
     faq10Question: 'Welche Farbharmonien unterstützt der Generator?',
     faq10Answer:
-      'Der Generator bietet fünf Harmonien der Farbtheorie (Zufällig, Monochrom, Analog, Komplementär, Triadisch) und fünf Stil-Vorlagen (Pastell, Neon, Erdtöne, Sonnenuntergang, Dark UI). Sie können zwischen 3 und 8 Farben wählen, Ihre Lieblingsfarben sperren, mit der Leertaste den Rest neu generieren und jeden Farbwert mit einem Klick kopieren.',
+      'Der Generator bietet fünf Harmonien der Farbtheorie (Zufällig, Monochrom, Analog, Komplementär, Triadisch) und fünf Stil-Vorlagen (Pastell, Neon, Erdtöne, Sonnenuntergang, Dark UI). Du kannst zwischen 3 und 8 Farben wählen, deine Lieblingsfarben sperren, mit der Leertaste den Rest neu generieren und jeden Farbwert mit einem Klick kopieren.',
 
-    faqCtaTitle: 'Noch Fragen? Probieren Sie es selbst aus!',
+    faqCtaTitle: 'Noch Fragen? Probiere es selbst aus!',
     faqCtaButton: 'Kodini Farbextraktor öffnen',
     uploadImage: 'Bild hochladen',
 
     // Informationssektion unter dem Farbextraktor (AppPage)
     infoTitle: 'Kodini Farbextraktor: Funktionen und Tipps',
     infoIntro:
-      'Der Kodini Farbextraktor ermittelt die Farbpalette eines Bildes direkt in Ihrem Browser. Sie laden ein Foto, ein Logo oder einen Screenshot, passen die gewählten Farben an und übernehmen die Farbcodes in Ihr Projekt.',
+      'Der Kodini Farbextraktor ermittelt die Farbpalette eines Bildes direkt in deinem Browser. Du lädst ein Foto, ein Logo oder einen Screenshot, passt die gewählten Farben an und übernimmst die Farbcodes in dein Projekt.',
     infoFeaturesTitle: 'Was das Werkzeug kann',
     infoFeatureDominantTitle: 'Dominante Farben automatisch ermitteln',
     infoFeatureDominantText:
-      'Wählen Sie 1 bis 20 Farben. Das Werkzeug fasst ähnliche Pixel zusammen und zeigt die häufigsten Farbtöne des Bildes.',
+      'Wähle 1 bis 20 Farben. Das Werkzeug fasst ähnliche Pixel zusammen und zeigt die häufigsten Farbtöne des Bildes.',
     infoFeaturePickTitle: 'Farben pixelgenau wählen',
     infoFeaturePickText:
-      'Ziehen Sie einen Farbpunkt an die gewünschte Stelle im Bild. Eine Lupe zeigt die Pixel darunter vergrößert.',
+      'Ziehe einen Farbpunkt an die gewünschte Stelle im Bild. Eine Lupe zeigt die Pixel darunter vergrößert.',
     infoFeatureCopyTitle: 'Farbcodes mit einem Klick kopieren',
     infoFeatureCopyText:
       'Das Kopiersymbol neben einer Farbe kopiert ihren Code im eingestellten Format, „In Zwischenablage kopieren“ übernimmt die ganze Palette.',
@@ -747,40 +744,40 @@ export const translations = {
       'Als HEX, RGB(A), HSL(A), CSS- oder SCSS-Variablen, Tailwind-Theme (v3 und v4), Design Tokens (JSON), GIMP/Inkscape-Palette (.gpl) oder Adobe-Farbfelder (.ase), außerdem als Palettenbild in PNG, JPG oder WebP.',
     infoFeatureEditTitle: 'Bild vorbereiten',
     infoFeatureEditText:
-      'Passen Sie Helligkeit, Kontrast, Sättigung, Farbton, Weichzeichner und Graustufen an; die Farbpunkte lesen die Farben aus dem bearbeiteten Bild. Rückgängig und Wiederholen sind jederzeit möglich.',
+      'Passe Helligkeit, Kontrast, Sättigung, Farbton, Weichzeichner und Graustufen an; die Farbpunkte lesen die Farben aus dem bearbeiteten Bild. Rückgängig und Wiederholen sind jederzeit möglich.',
     infoFeatureReuseTitle: 'Palette prüfen und weiterverwenden',
     infoFeatureReuseText:
-      'Prüfen Sie den Kontrast nach WCAG, simulieren Sie Farbsehschwächen, speichern Sie Paletten unter „Meine Paletten“, öffnen Sie sie im Farbgenerator oder senden Sie sie mit dem Bild an den Collage Maker.',
+      'Prüfe den Kontrast nach WCAG, simuliere Farbsehschwächen, speichere Paletten unter „Meine Paletten“, öffne sie im Farbgenerator oder sende sie mit dem Bild an den Collage Maker.',
     infoFormatsTitle: 'HEX, RGB oder HSL: welches Format wofür?',
     infoFormatHexText:
       'Die kompakte Schreibweise für Webdesign und CSS, z. B. #1E6FD9. Je zwei Stellen stehen für Rot, Grün und Blau. Die übliche Wahl für Stylesheets, Design-Tools und Styleguides.',
     infoFormatRgbText:
       'Beschreibt eine Farbe als Anteile von Rot, Grün und Blau zwischen 0 und 255, z. B. rgb(30, 111, 217). So mischen Bildschirme ihre Farben, und die meisten Grafikprogramme zeigen diese Werte an. RGBA ergänzt die Deckkraft.',
     infoFormatHslText:
-      'Gibt Farbton (0–360°), Sättigung und Helligkeit (je 0 bis 100 %) an, z. B. hsl(214, 76%, 48%). Ideal, um eine Farbe gezielt abzustimmen: Sie ändern nur Helligkeit oder Sättigung, der Farbton bleibt gleich.',
-    infoPrivacyTitle: 'Datenschutz: Ihre Bilder bleiben auf Ihrem Gerät',
+      'Gibt Farbton (0–360°), Sättigung und Helligkeit (je 0 bis 100 %) an, z. B. hsl(214, 76%, 48%). Ideal, um eine Farbe gezielt abzustimmen: Du änderst nur Helligkeit oder Sättigung, der Farbton bleibt gleich.',
+    infoPrivacyTitle: 'Datenschutz: Deine Bilder bleiben auf deinem Gerät',
     infoPrivacyText:
-      'Die Farbanalyse läuft vollständig lokal in Ihrem Browser über das HTML5-Canvas. Es werden keine Bilder auf einen Server hochgeladen. Gespeicherte Paletten liegen im Speicher Ihres Browsers.',
+      'Die Farbanalyse läuft vollständig lokal in deinem Browser über das HTML5-Canvas. Es werden keine Bilder auf einen Server hochgeladen. Gespeicherte Paletten liegen im Speicher deines Browsers.',
     infoMoreToolsTitle: 'Passende Bildtools von KodiniTools',
-    infoMoreToolsIntro: 'So verwenden Sie Ihre extrahierte Palette gleich weiter:',
+    infoMoreToolsIntro: 'So verwendest du deine extrahierte Palette gleich weiter:',
     infoToolCollageTitle: 'Fotocollage',
     infoToolCollageText:
-      'Ordnen Sie Ihre Bilder zu einer Collage an, passend zu den Farben Ihrer Palette.',
+      'Ordne deine Bilder zu einer Collage an, passend zu den Farben deiner Palette.',
     infoToolBatchTitle: 'Bilderserie bearbeiten',
-    infoToolBatchText: 'Verkleinern, zuschneiden und filtern Sie viele Bilder auf einmal.',
+    infoToolBatchText: 'Verkleinere, beschneide und filtere viele Bilder auf einmal.',
     infoToolFaviconTitle: 'Favicon-Generator',
     infoToolFaviconText:
-      'Erstellen Sie ein Favicon aus Bild, Text oder Emoji. Tipp: Extrahieren Sie zuerst die Farben Ihres Logos und verwenden Sie dort die HEX-Werte, damit das Favicon Ihre Markenfarben genau trifft.',
+      'Erstelle ein Favicon aus Bild, Text oder Emoji. Tipp: Extrahiere zuerst die Farben deines Logos und verwende dort die HEX-Werte, damit das Favicon deine Markenfarben genau trifft.',
 
     // SEO meta (page titles & descriptions)
     metaTitleHome: 'Farbpalette aus Bild erstellen – Kodini Farbextraktor',
-    metaTitleApp: 'Kodini Farbextraktor – Farben aus Ihrem Bild wählen',
+    metaTitleApp: 'Kodini Farbextraktor – Farben aus deinem Bild wählen',
     metaTitleGenerator: 'Farbpaletten-Generator – Harmonische Farbschemata erstellen',
     metaTitleFaq: 'Häufige Fragen – Kodini Farbextraktor',
     metaDescHome:
       'Farbpalette aus Bild erstellen, kostenlos und ohne Upload: dominante Farben extrahieren und Farbcodes als HEX, RGB, HSL oder CSS kopieren. 100 % im Browser.',
     metaDescApp:
-      'Laden Sie ein Bild und extrahieren Sie bis zu 20 dominante Farben mit pixelgenauer Auswahl. Export als HEX, RGB, HSL oder CSS-Variablen, lokal im Browser.',
+      'Lade ein Bild und extrahiere bis zu 20 dominante Farben mit pixelgenauer Auswahl. Export als HEX, RGB, HSL oder CSS-Variablen, lokal im Browser.',
     metaDescGenerator:
       'Harmonische Farbpaletten in Sekunden erstellen: Harmonie-Modus wählen, Lieblingsfarben sperren und HEX-Werte mit einem Klick kopieren. Kostenlos, 100 % im Browser.',
     metaDescFaq:
