@@ -14,6 +14,7 @@ import ImageEditPanel from '../components/ImageEditPanel.vue'
 import ImagePreviewModal from '../components/ImagePreviewModal.vue'
 import ToastContainer from '../components/ToastContainer.vue'
 import ToolCrossLink from '../components/ToolCrossLink.vue'
+import ToolInfoSection from '../components/ToolInfoSection.vue'
 import ContrastDialog from '../components/ContrastDialog.vue'
 import ColorVisionDialog from '../components/ColorVisionDialog.vue'
 import PaletteLibraryDialog from '../components/PaletteLibraryDialog.vue'
@@ -330,6 +331,9 @@ function handleDownloadImage() {
       />
       <ToastContainer />
     </div>
+
+    <!-- Factual information about the tool, below the workspace -->
+    <ToolInfoSection />
   </div>
 </template>
 

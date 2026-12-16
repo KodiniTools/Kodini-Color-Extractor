@@ -1,13 +1,6 @@
 import { createRouter, createWebHistory, START_LOCATION, type RouteRecordRaw } from 'vue-router'
 import { checkIncomingHandoff } from '../lib/core/collageHandoff'
 
-declare module 'vue-router' {
-  interface RouteMeta {
-    /** Document title until useSeo sets the localized one. */
-    title?: string
-  }
-}
-
 // Each page is its own chunk, so visitors only download the page they open.
 const LandingPage = () => import('../views/LandingPage.vue')
 const AppPage = () => import('../views/AppPage.vue')
@@ -20,31 +13,26 @@ const routes: RouteRecordRaw[] = [
     path: '/',
     name: 'landing',
     component: LandingPage,
-    meta: { title: 'Kodini Color Extractor' },
   },
   {
     path: '/app',
     name: 'app',
     component: AppPage,
-    meta: { title: 'App - Kodini Color Extractor' },
   },
   {
     path: '/generator',
     name: 'generator',
     component: GeneratorPage,
-    meta: { title: 'Color Generator - Kodini Color Extractor' },
   },
   {
     path: '/app/gallery',
     name: 'gallery',
     component: GalleryView,
-    meta: { title: 'Gallery - Kodini Color Extractor' },
   },
   {
     path: '/faq',
     name: 'faq',
     component: FaqPage,
-    meta: { title: 'FAQ - Kodini Color Extractor' },
   },
 ]
 
@@ -72,7 +60,9 @@ router.beforeEach((to, from, next) => {
     }
   }
 
-  document.title = to.meta.title || 'Kodini Color Extractor'
+  // The title is set by useSeo only. A fallback set here would overwrite the
+  // localized title on the first load of '/': the route's fullPath does not
+  // change from the start location, so useSeo's watcher does not run again.
   next()
 })
 

@@ -24,7 +24,7 @@ export const translations = {
     hue: 'Hue',
     effectsTitle: 'Effects',
     adjustmentsTitle: 'Adjustments',
-    extractorPanelTitle: 'Color extraction',
+    extractorPanelTitle: 'Kodini Color Extractor',
     sectionImage: 'Image',
     sectionSettings: 'Settings',
     blur: 'Blur',
@@ -332,6 +332,50 @@ export const translations = {
     faqCtaButton: 'Open Color Extractor',
     uploadImage: 'Upload image',
 
+    // Info section below the extractor (AppPage)
+    infoTitle: 'Kodini Color Extractor: features and tips',
+    infoIntro:
+      'The Kodini Color Extractor finds the color palette of an image right in your browser. Load a photo, logo or screenshot, fine-tune the picked colors and take the color codes into your project.',
+    infoFeaturesTitle: 'What the tool does',
+    infoFeatureDominantTitle: 'Find dominant colors automatically',
+    infoFeatureDominantText:
+      'Choose 1 to 20 colors. The tool groups similar pixels and shows the most frequent hues of the image.',
+    infoFeaturePickTitle: 'Pick colors to the pixel',
+    infoFeaturePickText:
+      'Drag a color point to any spot in the image. A magnifier shows the pixels underneath enlarged.',
+    infoFeatureCopyTitle: 'Copy color codes with one click',
+    infoFeatureCopyText:
+      'The copy icon next to a color copies its code in the selected format; “Copy to clipboard” copies the whole palette.',
+    infoFeatureExportTitle: 'Export the palette',
+    infoFeatureExportText:
+      'As HEX, RGB(A), HSL(A), CSS or SCSS variables, a Tailwind theme (v3 and v4), design tokens (JSON), a GIMP/Inkscape palette (.gpl) or Adobe swatches (.ase), and as a palette image in PNG, JPG or WebP.',
+    infoFeatureEditTitle: 'Prepare the image',
+    infoFeatureEditText:
+      'Adjust brightness, contrast, saturation, hue, blur and grayscale; the color points read the colors from the edited image. Undo and redo are always available.',
+    infoFeatureReuseTitle: 'Check and reuse the palette',
+    infoFeatureReuseText:
+      'Check contrast against WCAG, simulate color vision deficiencies, save palettes under “My palettes”, open them in the color generator or send them with the image to the Collage Maker.',
+    infoFormatsTitle: 'HEX, RGB or HSL: which format for what?',
+    infoFormatHexText:
+      'The compact notation for web design and CSS, e.g. #1E6FD9. Each pair of digits stands for red, green and blue. The usual choice for stylesheets, design tools and style guides.',
+    infoFormatRgbText:
+      'Describes a color as amounts of red, green and blue from 0 to 255, e.g. rgb(30, 111, 217). This is how screens mix colors, and most graphics programs show these values. RGBA adds the opacity.',
+    infoFormatHslText:
+      'States hue (0–360°), saturation and lightness (0–100% each), e.g. hsl(214, 76%, 48%). Ideal for tuning a color: change only the lightness or saturation and the hue stays the same.',
+    infoPrivacyTitle: 'Privacy: your images stay on your device',
+    infoPrivacyText:
+      'The color analysis runs entirely locally in your browser using the HTML5 canvas. No images are uploaded to a server. Saved palettes are kept in your browser’s storage.',
+    infoMoreToolsTitle: 'More image tools from KodiniTools',
+    infoMoreToolsIntro: 'Put your extracted palette to work right away:',
+    infoToolCollageTitle: 'Photo Collage',
+    infoToolCollageText:
+      'Arrange your images into a collage that matches the colors of your palette.',
+    infoToolBatchTitle: 'Batch Image Editor',
+    infoToolBatchText: 'Resize, crop and filter many images at once.',
+    infoToolFaviconTitle: 'Favicon Generator',
+    infoToolFaviconText:
+      'Create a favicon from an image, text or emoji. Tip: extract the colors of your logo first and use the HEX values there, so the favicon matches your brand colors exactly.',
+
     // SEO meta (page titles & descriptions)
     metaTitleHome: 'Color Palette from Image – Kodini Color Extractor',
     metaTitleApp: 'Color Extractor App – Pick Colors from Your Image',
@@ -369,7 +413,7 @@ export const translations = {
     hue: 'Farbton',
     effectsTitle: 'Effekte',
     adjustmentsTitle: 'Anpassungen',
-    extractorPanelTitle: 'Farbextraktion',
+    extractorPanelTitle: 'Kodini Farbextraktor',
     sectionImage: 'Bild',
     sectionSettings: 'Einstellungen',
     blur: 'Weichzeichnen',
@@ -455,7 +499,7 @@ export const translations = {
     crossLinkToGeneratorText: 'Kein Bild zur Hand?',
     crossLinkToGeneratorCta: 'Probieren Sie den Farbgenerator',
     crossLinkToAppText: 'Sie haben ein Bild?',
-    crossLinkToAppCta: 'Farben mit dem Color Extractor extrahieren',
+    crossLinkToAppCta: 'Farben mit dem Kodini Farbextraktor extrahieren',
 
     // Color Generator Page
     genTitle: 'Farbpaletten-Generator',
@@ -633,15 +677,15 @@ export const translations = {
     // Landing Page - CTA
     ctaTitle: 'Bereit, Farben zu extrahieren?',
     ctaSubtitle: 'Keine Registrierung erforderlich. Starten Sie sofort mit dem Tool.',
-    ctaButton: 'Color Extractor starten',
+    ctaButton: 'Kodini Farbextraktor starten',
 
     // FAQ Page
     faqTitle: 'Häufig gestellte Fragen',
-    faqSubtitle: 'Alles, was Sie über den Kodini Color Extractor wissen müssen.',
+    faqSubtitle: 'Alles, was Sie über den Kodini Farbextraktor wissen müssen.',
 
-    faq1Question: 'Ist Kodini Color Extractor kostenlos?',
+    faq1Question: 'Ist der Kodini Farbextraktor kostenlos?',
     faq1Answer:
-      'Ja, Kodini Color Extractor ist vollständig kostenlos. Es gibt keine versteckten Kosten, Abonnements oder Premium-Funktionen. Alle Funktionen sind für jeden verfügbar.',
+      'Ja, der Kodini Farbextraktor ist vollständig kostenlos. Es gibt keine versteckten Kosten, Abonnements oder Premium-Funktionen. Alle Funktionen sind für jeden verfügbar.',
 
     faq2Question: 'Werden meine Bilder auf einen Server hochgeladen?',
     faq2Answer:
@@ -665,29 +709,74 @@ export const translations = {
 
     faq7Question: 'Funktioniert es auf mobilen Geräten?',
     faq7Answer:
-      'Ja, der Kodini Color Extractor ist vollständig responsiv und funktioniert auf Smartphones und Tablets. Die Oberfläche passt sich an kleinere Bildschirme an und behält dabei die volle Funktionalität.',
+      'Ja, der Kodini Farbextraktor ist vollständig responsiv und funktioniert auf Smartphones und Tablets. Die Oberfläche passt sich an kleinere Bildschirme an und behält dabei die volle Funktionalität.',
 
     faq8Question: 'Gibt es einen Dark Mode?',
     faq8Answer:
       'Ja, die Anwendung unterstützt sowohl helle als auch dunkle Themes. Klicken Sie auf das Sonnen-/Mond-Symbol, um zwischen den Modi zu wechseln. Ihre Einstellung wird lokal gespeichert.',
 
-    faq9Question: 'Was ist der Unterschied zwischen dem Color Extractor und dem Farbgenerator?',
+    faq9Question:
+      'Was ist der Unterschied zwischen dem Kodini Farbextraktor und dem Farbgenerator?',
     faq9Answer:
-      'Der Color Extractor holt die dominanten Farben aus einem Bild heraus, das Sie hochladen - ideal, um ein vorhandenes Foto oder Artwork weiterzuverwenden. Der Farbgenerator erstellt dagegen völlig neue, harmonische Paletten von Grund auf nach Farblehre - perfekt, wenn Sie kein Bild haben und einfach ein frisches Schema brauchen. Beide Tools sind kostenlos und laufen vollständig in Ihrem Browser.',
+      'Der Kodini Farbextraktor holt die dominanten Farben aus einem Bild heraus, das Sie hochladen - ideal, um ein vorhandenes Foto oder Artwork weiterzuverwenden. Der Farbgenerator erstellt dagegen völlig neue, harmonische Paletten von Grund auf nach Farblehre - perfekt, wenn Sie kein Bild haben und einfach ein frisches Schema brauchen. Beide Tools sind kostenlos und laufen vollständig in Ihrem Browser.',
 
     faq10Question: 'Welche Farbharmonien unterstützt der Generator?',
     faq10Answer:
       'Der Generator bietet fünf Harmonien der Farbtheorie (Zufällig, Monochrom, Analog, Komplementär, Triadisch) und fünf Stil-Vorlagen (Pastell, Neon, Erdtöne, Sonnenuntergang, Dark UI). Sie können zwischen 3 und 8 Farben wählen, Ihre Lieblingsfarben sperren, mit der Leertaste den Rest neu generieren und jeden Farbwert mit einem Klick kopieren.',
 
     faqCtaTitle: 'Noch Fragen? Probieren Sie es selbst aus!',
-    faqCtaButton: 'Color Extractor öffnen',
+    faqCtaButton: 'Kodini Farbextraktor öffnen',
     uploadImage: 'Bild hochladen',
 
+    // Informationssektion unter dem Farbextraktor (AppPage)
+    infoTitle: 'Kodini Farbextraktor: Funktionen und Tipps',
+    infoIntro:
+      'Der Kodini Farbextraktor ermittelt die Farbpalette eines Bildes direkt in Ihrem Browser. Sie laden ein Foto, ein Logo oder einen Screenshot, passen die gewählten Farben an und übernehmen die Farbcodes in Ihr Projekt.',
+    infoFeaturesTitle: 'Was das Werkzeug kann',
+    infoFeatureDominantTitle: 'Dominante Farben automatisch ermitteln',
+    infoFeatureDominantText:
+      'Wählen Sie 1 bis 20 Farben. Das Werkzeug fasst ähnliche Pixel zusammen und zeigt die häufigsten Farbtöne des Bildes.',
+    infoFeaturePickTitle: 'Farben pixelgenau wählen',
+    infoFeaturePickText:
+      'Ziehen Sie einen Farbpunkt an die gewünschte Stelle im Bild. Eine Lupe zeigt die Pixel darunter vergrößert.',
+    infoFeatureCopyTitle: 'Farbcodes mit einem Klick kopieren',
+    infoFeatureCopyText:
+      'Das Kopiersymbol neben einer Farbe kopiert ihren Code im eingestellten Format, „In Zwischenablage kopieren“ übernimmt die ganze Palette.',
+    infoFeatureExportTitle: 'Palette exportieren',
+    infoFeatureExportText:
+      'Als HEX, RGB(A), HSL(A), CSS- oder SCSS-Variablen, Tailwind-Theme (v3 und v4), Design Tokens (JSON), GIMP/Inkscape-Palette (.gpl) oder Adobe-Farbfelder (.ase), außerdem als Palettenbild in PNG, JPG oder WebP.',
+    infoFeatureEditTitle: 'Bild vorbereiten',
+    infoFeatureEditText:
+      'Passen Sie Helligkeit, Kontrast, Sättigung, Farbton, Weichzeichner und Graustufen an; die Farbpunkte lesen die Farben aus dem bearbeiteten Bild. Rückgängig und Wiederholen sind jederzeit möglich.',
+    infoFeatureReuseTitle: 'Palette prüfen und weiterverwenden',
+    infoFeatureReuseText:
+      'Prüfen Sie den Kontrast nach WCAG, simulieren Sie Farbsehschwächen, speichern Sie Paletten unter „Meine Paletten“, öffnen Sie sie im Farbgenerator oder senden Sie sie mit dem Bild an den Collage Maker.',
+    infoFormatsTitle: 'HEX, RGB oder HSL: welches Format wofür?',
+    infoFormatHexText:
+      'Die kompakte Schreibweise für Webdesign und CSS, z. B. #1E6FD9. Je zwei Stellen stehen für Rot, Grün und Blau. Die übliche Wahl für Stylesheets, Design-Tools und Styleguides.',
+    infoFormatRgbText:
+      'Beschreibt eine Farbe als Anteile von Rot, Grün und Blau zwischen 0 und 255, z. B. rgb(30, 111, 217). So mischen Bildschirme ihre Farben, und die meisten Grafikprogramme zeigen diese Werte an. RGBA ergänzt die Deckkraft.',
+    infoFormatHslText:
+      'Gibt Farbton (0–360°), Sättigung und Helligkeit (je 0 bis 100 %) an, z. B. hsl(214, 76%, 48%). Ideal, um eine Farbe gezielt abzustimmen: Sie ändern nur Helligkeit oder Sättigung, der Farbton bleibt gleich.',
+    infoPrivacyTitle: 'Datenschutz: Ihre Bilder bleiben auf Ihrem Gerät',
+    infoPrivacyText:
+      'Die Farbanalyse läuft vollständig lokal in Ihrem Browser über das HTML5-Canvas. Es werden keine Bilder auf einen Server hochgeladen. Gespeicherte Paletten liegen im Speicher Ihres Browsers.',
+    infoMoreToolsTitle: 'Passende Bildtools von KodiniTools',
+    infoMoreToolsIntro: 'So verwenden Sie Ihre extrahierte Palette gleich weiter:',
+    infoToolCollageTitle: 'Fotocollage',
+    infoToolCollageText:
+      'Ordnen Sie Ihre Bilder zu einer Collage an, passend zu den Farben Ihrer Palette.',
+    infoToolBatchTitle: 'Bilderserie bearbeiten',
+    infoToolBatchText: 'Verkleinern, zuschneiden und filtern Sie viele Bilder auf einmal.',
+    infoToolFaviconTitle: 'Favicon-Generator',
+    infoToolFaviconText:
+      'Erstellen Sie ein Favicon aus Bild, Text oder Emoji. Tipp: Extrahieren Sie zuerst die Farben Ihres Logos und verwenden Sie dort die HEX-Werte, damit das Favicon Ihre Markenfarben genau trifft.',
+
     // SEO meta (page titles & descriptions)
-    metaTitleHome: 'Farbpalette aus Bild erstellen – Kodini Color Extractor',
-    metaTitleApp: 'Color Extractor App – Farben aus Ihrem Bild wählen',
+    metaTitleHome: 'Farbpalette aus Bild erstellen – Kodini Farbextraktor',
+    metaTitleApp: 'Kodini Farbextraktor – Farben aus Ihrem Bild wählen',
     metaTitleGenerator: 'Farbpaletten-Generator – Harmonische Farbschemata erstellen',
-    metaTitleFaq: 'Häufige Fragen – Kodini Color Extractor',
+    metaTitleFaq: 'Häufige Fragen – Kodini Farbextraktor',
     metaDescHome:
       'Farbpalette aus Bild erstellen, kostenlos und ohne Upload: dominante Farben extrahieren und Farbcodes als HEX, RGB, HSL oder CSS kopieren. 100 % im Browser.',
     metaDescApp:
@@ -695,6 +784,6 @@ export const translations = {
     metaDescGenerator:
       'Harmonische Farbpaletten in Sekunden erstellen: Harmonie-Modus wählen, Lieblingsfarben sperren und HEX-Werte mit einem Klick kopieren. Kostenlos, 100 % im Browser.',
     metaDescFaq:
-      'Antworten auf häufige Fragen zum Kodini Color Extractor: Kosten, Datenschutz, unterstützte Bildformate, Exportoptionen, mobile Nutzung und Dark Mode.',
+      'Antworten auf häufige Fragen zum Kodini Farbextraktor: Kosten, Datenschutz, unterstützte Bildformate, Exportoptionen, mobile Nutzung und Dark Mode.',
   },
 }
