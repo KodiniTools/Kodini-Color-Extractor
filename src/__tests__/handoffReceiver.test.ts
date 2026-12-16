@@ -181,7 +181,7 @@ describe('GalleryView', () => {
     const messages = useToast().toasts.value.map((toast) => toast.message)
     expect(messages).toContain('2 Bilder hinzugefügt')
     expect(messages).toContain(
-      '1 Datei wurde übersprungen: kein Bild oder ein Format, das Ihr Browser nicht lesen kann'
+      '1 Datei wurde übersprungen: kein Bild oder ein Format, das dein Browser nicht lesen kann'
     )
   })
 
